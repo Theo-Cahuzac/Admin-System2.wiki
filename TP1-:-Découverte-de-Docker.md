@@ -80,6 +80,16 @@ Documentez ici la réalisation des exercices, via des explications et des snapsh
 
 ### 4.1. Démarrer un serveur Web Apache
 
+J'ai téléchargé httpd de apache avec la commande "docker run -d -p 80:80 --name web httpd"
+-d pour detached (donc fonctionne en arrière plan) et -p 80:80 pour le mappage du port 80 de la machine hote au port 80 du docker
+
+une fois lancer le serveur fonctionne bien:
+![Capture d’écran du 2025-02-12 05-28-15](https://github.com/user-attachments/assets/6ef23bea-5a43-4988-a62a-55e3ec427b4b)
+
+maintenant pour créer un second virtual host sur le port 8080 j'ai créer un document httpd-vhosts.conf ou les deux virtual host sont dessus (80 et 8080) ensuite j'ai créée deux dir séparé pour chacun des sites avec chacun une page html.
+
+Disclaimer : J'ai eu l'aide de chat gpt parce que ce n'est pas exactement la même chose qu'au 1er quadri donc j'était un peu perdu mais au final c'est très très similaire (normal c'est apache).
+
 
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
