@@ -36,7 +36,8 @@ _un liste d'image téléchargé et présente sur mon pc. Ce qui est normal vu qu
 
 ### 2.1. Interagir avec un container
 
-1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? => interactive terminal, permet douvrir un terminal pour intéragir avec le contenair
+1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
+=> interactive terminal, permet douvrir un terminal pour intéragir avec le contenair
 
 2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? 
 => exécute bash le shell de linux pour executer des commande dans le contenair.
@@ -81,7 +82,7 @@ Documentez ici la réalisation des exercices, via des explications et des snapsh
 ### 4.1. Démarrer un serveur Web Apache
 
 J'ai téléchargé httpd de apache avec la commande "docker run -d -p 80:80 --name web httpd"
--d pour detached (donc fonctionne en arrière plan) et -p 80:80 pour le mappage du port 80 de la machine hote au port 80 du docker
+-d pour daemon (donc fonctionne en arrière plan) et -p 80:80 pour le mappage du port 80 de la machine hote au port 80 du docker
 
 une fois lancer le serveur fonctionne bien:
 ![Capture d’écran du 2025-02-12 05-28-15](https://github.com/user-attachments/assets/6ef23bea-5a43-4988-a62a-55e3ec427b4b)
