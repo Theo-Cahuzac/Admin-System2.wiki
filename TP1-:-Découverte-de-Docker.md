@@ -105,7 +105,7 @@ ensuite pour vérifié que c'était bon j'ai regardé l'addresse ip du container
 ![Screenshot from 2025-02-16 11-11-58](https://github.com/user-attachments/assets/a00b4f46-f1be-4166-b8b1-1b2d6f8c0eed)
 ![Screenshot from 2025-02-16 11-10-33](https://github.com/user-attachments/assets/1ede049f-4ab7-4b5e-bfa5-54090fc3974d)
 
-
+sur Linux ca fonctionne bien mais quand je suis retourné sur windows pour utiliser wireshark pour la prochaine question, j'ai eu plusieurs erreur, donc le container et ma machine hôte qui ne voulais pas communiquer entre elles.
 
 
 2. Qu'avez-vous observé dans la trace Wireshark qui prouve que la configuration est correcte?  Illustrez avec un screenshot de la capture. 
