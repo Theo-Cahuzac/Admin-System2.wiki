@@ -96,6 +96,21 @@ Disclaimer : J'ai eu l'aide de chat gpt parce que ce n'est pas exactement la mê
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
 1. Quelle configuration avez-vous effectuée au niveau des ports ? 
+"docker run -d -p 53:53/udp --name bind9 ubuntu/bind9" => par défaut docker écoute avec le protocole tcp donc on doit préciser quel port on veut écouter "-p1053:53/udp".
+J'ai eu un problème, c'est que le port 53 était déjà à l'écoute par un autre programme "systemd-resolv" donc j'ai mis le port 1053 à la place
+![Screenshot from 2025-02-16 10-33-38](https://github.com/user-attachments/assets/24fe2cfa-6bbf-4e86-a1c9-bcbb7abce25b)
+
+
+ensuite pour vérifié que c'était bon j'ai regardé l'addresse ip du container : "172.17.0.2" et j'ai fait un "dig @172.17.0.2 google.com"
+![Screenshot from 2025-02-16 11-11-58](https://github.com/user-attachments/assets/a00b4f46-f1be-4166-b8b1-1b2d6f8c0eed)
+![Screenshot from 2025-02-16 11-10-33](https://github.com/user-attachments/assets/1ede049f-4ab7-4b5e-bfa5-54090fc3974d)
+
+
+
+
 2. Qu'avez-vous observé dans la trace Wireshark qui prouve que la configuration est correcte?  Illustrez avec un screenshot de la capture. 
+Pour transformer le containeur en Résolver qui va forwarder la requêtes au 8.8.8.8 : 
+![Screenshot from 2025-02-16 11-15-11](https://github.com/user-attachments/assets/96cd5bb0-818c-45a6-87d3-7adebd409e3b)
+
 
 ### 4.3. Container avec script Python
