@@ -76,6 +76,8 @@ docker-compose down ne fonctionnais pas
 
  Votre infrastructure est-elle conforme à ce qui était attendu?  Comment avez-vous pu la valider?  Donnez les commandes utilisées et illustrez le résultat par des screenshots. 
 
+Oui il y à bien 3 container (A, B et C) avec 2 volumes et 2 réseaux
+
 ### 4.2. Exemple du cours théorique
 
 1. Dans cette infrastructure, comment les données sont-elles partagées?  Via des Bind Mounts ou des Volumes?  Pourquoi ? 
