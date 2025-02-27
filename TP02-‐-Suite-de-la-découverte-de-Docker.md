@@ -60,11 +60,20 @@ La différence majeure est dans la résolution DNS. La ou dans le réseau par d�
 
 1. Qu'avez-vous observé lors de cette première expérience avec Docker Compose ?  Faites un court bilan sur base de screenshots. 
 Ma première observation est la grande facilité que c'est pour créer des container et volumes avec cette techniques plutôt que manuellement. Pour la mise en place rapide de petits serveurs c'est super utile.
+
+---
+
 ![Capture d’écran du 2025-02-22 06-39-59](https://github.com/user-attachments/assets/33956dde-0929-49dc-a89e-e23e9d1b4de1)
 
+---
+
 Comme dit plus tôt on a bien le réseau privé avec la config dns.
+
+---
+
 ![Capture d’écran du 2025-02-22 06-39-30](https://github.com/user-attachments/assets/2d6b5d11-4b3d-465b-be1c-1c8e5645c0b9)
 
+---
 
 docker-compose down ne fonctionnais pas
 
@@ -78,9 +87,11 @@ docker-compose down ne fonctionnais pas
 
 Voici mon fichier docker-compose.yaml
 
+---
+
 ![Screenshot from 2025-02-27 15-02-24](https://github.com/user-attachments/assets/bc1fd3a0-61b9-48f8-aa0f-43ac344a3223)
 
-
+---
 
 Avec le screenshot suivant nous pouvons voir que le containerA, containerB et containerC sont bien créée et démarré. avec la commande docker-compose up -d (sans le -d elle s'arrête peu de temps après)
 
@@ -88,18 +99,38 @@ Ensuite avec docker volume ls on voit les deux volumes "volume1" et "volume2". O
 
 Et enfin la commande docker network ls qui montre les réseaux et pareil que juste avant. J'ai des tentatives raté et les bon réseaux : Réseau1 et Réseau2.
 
+---
+
 ![Screenshot from 2025-02-27 15-00-33](https://github.com/user-attachments/assets/66651833-eff8-4d6a-aff7-7935c8902ba9)
 
+---
+
 les autres commandes et screenshots : 
+
+
+---
+
 ![Screenshot from 2025-02-27 15-04-40](https://github.com/user-attachments/assets/2438d6c6-0d41-4e34-ba53-91c8d2b19915)
+
+---
+
 ![Screenshot from 2025-02-27 15-04-56](https://github.com/user-attachments/assets/7a4f6638-6d37-4dfc-bfe5-4e518327658d)
 => les deux réseaux
 
+
+---
+
+
 ![Screenshot from 2025-02-27 15-05-33](https://github.com/user-attachments/assets/91482c83-15ac-4d2a-bef2-d18182ad8d5e)
+
+---
+
 ![Screenshot from 2025-02-27 15-05-44](https://github.com/user-attachments/assets/8d46357b-897c-44bc-88ff-3d3039c99b4d)
 => les deux volumes
 
-Pour répondre à la question, mon infrastructure n'était pas conforme à ce que je m'attendais mais maintenant elle l'est 
+---
+
+Pour répondre à la question, mon infrastructure n'était pas conforme à ce que je m'attendais mais maintenant elle l'est.
 
 
 
