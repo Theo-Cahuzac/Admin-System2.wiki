@@ -140,8 +140,31 @@ Pour répondre à la question, mon infrastructure n'était pas conforme à ce qu
 
 1. Dans cette infrastructure, comment les données sont-elles partagées?  Via des Bind Mounts ou des Volumes?  Pourquoi ? 
 2. Quels sont les spécificités de chaque container? 
+
+Dans cet exemple, Docker gère deux conteneurs : un web et une base de données. Pour le conteneur web, un bind mount est utilisé pour relier le dossier src de l'hôte avec le dossier /app du conteneur.
+
+Pour la base de données, elle a un volume extérieur au conteneur, mais géré par Docker, qui sert de fichier où sont stockées les données.
+
+Le choix du bind mount est logique pour le serveur web, car il sert certainement à voir en temps réel les modifications apportées par le développeur sur le site. Tandis que pour la base de données, il faut un stockage persistant au cas où le conteneur tombe ou est supprimé.
+
+La spécificité du conteneur web est qu'il a son port 80 mappé au port 3000 de l'hôte, en plus du bind mount que l'on a évoqué.
+
+Le conteneur DB, lui, utilise MySQL (d'après le nom du dossier), mais surtout, il n'est pas "connecté" à Internet, tandis que le conteneur web l'est (avec le mappage de port). Chacun des deux est connecté au réseau "net".
+
+Donc, pour être clair : le serveur web peut accéder à Internet via le port 80 et peut faire des requêtes à la base de données grâce au réseau "net", tandis que personne d'autre de l'extérieur ne peut accéder à la base de données.
+
+**Disclamer **: texte corrigé par chatgp (pour les fautes d'orthographes seulement, je lui ai demandé de ne pas changer mes phrases et de garder le tout le plus original possible)
+
+
 3. Une fois démarrée, l'infrastructure est-elle conforme à ce qui était attendu?  Comment avez-vous pu la valider?  Donnez les commandes utilisées et illustrez le résultat par des screenshots. 
 
+Déjà en faisait docker ps on peut voir que les deux container tournent correctement : 
+
+---
+
+![Screenshot from 2025-02-27 15-29-54](https://github.com/user-attachments/assets/5b07f447-0970-43a5-8be4-625082755a84)
+
+--- 
 
 ### 4.3. Exemple du tutoriel Docker
 
