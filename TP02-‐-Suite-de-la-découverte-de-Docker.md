@@ -76,7 +76,34 @@ docker-compose down ne fonctionnais pas
 
  Votre infrastructure est-elle conforme à ce qui était attendu?  Comment avez-vous pu la valider?  Donnez les commandes utilisées et illustrez le résultat par des screenshots. 
 
-Oui il y à bien 3 container (A, B et C) avec 2 volumes et 2 réseaux
+Voici mon fichier docker-compose.yaml
+
+![Screenshot from 2025-02-27 15-02-24](https://github.com/user-attachments/assets/bc1fd3a0-61b9-48f8-aa0f-43ac344a3223)
+
+
+
+Avec le screenshot suivant nous pouvons voir que le containerA, containerB et containerC sont bien créée et démarré. avec la commande docker-compose up -d (sans le -d elle s'arrête peu de temps après)
+
+Ensuite avec docker volume ls on voit les deux volumes "volume1" et "volume2". On peut aussi voir mes tentatives raté comme "recap_volume1"
+
+Et enfin la commande docker network ls qui montre les réseaux et pareil que juste avant. J'ai des tentatives raté et les bon réseaux : Réseau1 et Réseau2.
+
+![Screenshot from 2025-02-27 15-00-33](https://github.com/user-attachments/assets/66651833-eff8-4d6a-aff7-7935c8902ba9)
+
+les autres commandes et screenshots : 
+![Screenshot from 2025-02-27 15-04-40](https://github.com/user-attachments/assets/2438d6c6-0d41-4e34-ba53-91c8d2b19915)
+![Screenshot from 2025-02-27 15-04-56](https://github.com/user-attachments/assets/7a4f6638-6d37-4dfc-bfe5-4e518327658d)
+=> les deux réseaux
+
+![Screenshot from 2025-02-27 15-05-33](https://github.com/user-attachments/assets/91482c83-15ac-4d2a-bef2-d18182ad8d5e)
+![Screenshot from 2025-02-27 15-05-44](https://github.com/user-attachments/assets/8d46357b-897c-44bc-88ff-3d3039c99b4d)
+=> les deux volumes
+
+Pour répondre à la question, mon infrastructure n'était pas conforme à ce que je m'attendais mais maintenant elle l'est 
+
+
+
+
 
 ### 4.2. Exemple du cours théorique
 
