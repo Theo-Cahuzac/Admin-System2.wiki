@@ -15,6 +15,13 @@ Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de
 
 Quelle sera votre hiérarchie de répertoires?  
 
+/home/tp/
+  ├── bind/                 # Dossier principal pour la configuration de Bind
+  │    ├── conf/            # Fichiers de configuration de Bind
+  │    ├── zonefiles/       # Fichiers de zones DNS
+  │    └── logs/            # Logs de Bind
+  ├── docker/               # le dossier des fichiers Docker
+
 **Votre repository Github et son Wiki**
 
 Quelle structure allez-vous donner au repository et au wiki ?  
@@ -30,11 +37,30 @@ Quelle procédure de gestion des configurations votre groupe a-t'il choisi ?
 ### 1.2.1 Premier test du container
 
 Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
+
+- Il fonctionne bien.
+
 ### 1.2.2. Configuration du mode autoritaire 
 
+docker exec -it bin/sh
+apk update
+apk add nano
+
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
+
+"allow-query-cache { none; };" => empêche la mise en cache
+"recursion no;" => empêche la récursion
+
+"allow-query { any; };" => accepte les requêtes de n'importe ou
+
+"zone "l2-9.ephec-ti.be." {
+  type master;"  => donne la zone et son type : master
+
 - Pourquoi interdit-on la récursion ? 
-- Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
+Car le job de notre serveur dns est de répondre aux requêtes sur les noms de domaines qu'il gère et qu'il connait. Récursif veut dire que le serveur ira chercher lui-même la réponse en allant interroger d'autres serveur dns et ça c'est le job du résolveur.
+
+- Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?
+Non, le dns ne va servir que à rediriger les personnes vers le site web. Donc je doute que un dns inverse soit utile.
 
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
