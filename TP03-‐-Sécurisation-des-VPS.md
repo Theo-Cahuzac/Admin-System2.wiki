@@ -71,4 +71,5 @@ Toujours dans le "etc/ssh/sshd_config"
 ## 3.  Prise en main du VPS
 
 Indiquez sur quel VPS un site web a été déployé. 
+vps : 54.36.183.38 
 
