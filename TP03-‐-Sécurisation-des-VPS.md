@@ -70,6 +70,10 @@ Toujours dans le "etc/ssh/sshd_config"
 
 ## 3.  Prise en main du VPS
 
-Indiquez sur quel VPS un site web a été déployé. 
+Indiquez sur quel VPS un site web a été déployé.
+
 vps : 54.36.183.38 
+Port : 80
+![Capture d'écran 2025-03-03 114835](https://github.com/user-attachments/assets/032f3ee2-83dd-4cf4-a199-3eeda890f270)
+
 
