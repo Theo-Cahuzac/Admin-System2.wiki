@@ -14,13 +14,8 @@ Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de
 **Organisation du VPS**
 
 Quelle sera votre hiérarchie de répertoires?  
-
-/home/tp/
-  ├── bind/                 # Dossier principal pour la configuration de Bind
-  │    ├── conf/            # Fichiers de configuration de Bind
-  │    ├── zonefiles/       # Fichiers de zones DNS
-  │    └── logs/            # Logs de Bind
-  ├── docker/               # le dossier des fichiers Docker
+  
+![Capture d'écran 2025-03-04 114135](https://github.com/user-attachments/assets/aee3ea92-7158-4d65-9297-560cf06fc531)
 
 **Votre repository Github et son Wiki**
 
@@ -57,13 +52,29 @@ apk add nano
   type master;"  => donne la zone et son type : master
 
 - Pourquoi interdit-on la récursion ? 
+
 Car le job de notre serveur dns est de répondre aux requêtes sur les noms de domaines qu'il gère et qu'il connait. Récursif veut dire que le serveur ira chercher lui-même la réponse en allant interroger d'autres serveur dns et ça c'est le job du résolveur.
 
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?
+
 Non, le dns ne va servir que à rediriger les personnes vers le site web. Donc je doute que un dns inverse soit utile.
 
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
+
+---
+
+l2-9.zone : 
+![Capture d'écran 2025-03-04 114326](https://github.com/user-attachments/assets/a5508198-6c1b-47d8-82fc-aebfd6dc879f)
+
+---
+
+named.conf : 
+![Capture d'écran 2025-03-04 114351](https://github.com/user-attachments/assets/de3d0a3f-8478-483d-9aa6-25b6c776df76)
+
+
+---
+
 
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
