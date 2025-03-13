@@ -19,7 +19,7 @@ Il faut mettre un port assez haut pour être sur qu'il ne soit pas utilisé par 
 
 
 - [x] Créer un utilisateur avec des droits restreints
-=> Tout d'abord "sudo adduser normal_user", on entre ensuite son mot de passe et les info facultative (je les ai passé ça sert à rien). Pour vérifier ses groups : 'groups username'. Et on l'ajoute au groupe docker avec "sudo useradd -aG docker normal_user"
+=> Tout d'abord "sudo adduser normal_user", on entre ensuite son mot de passe et les info facultative (je les ai passé ça sert à rien). Pour vérifier ses groups : 'groups username'. Et on l'ajoute au groupe docker avec "sudo useradd -G docker normal_user"
 Et pour switcher à ce compte : "sudo su normal_user"
 
 
