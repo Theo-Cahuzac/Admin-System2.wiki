@@ -64,7 +64,9 @@ Après l'avoir créer je vais afficher la clé publique : "more id_rsa.pub" le c
 ![Capture d'écran 2025-02-26 100838](https://github.com/user-attachments/assets/47017210-7e30-4e50-be2a-f115df5c573a)
 
 Et désactiver la connexion via mot de passe : 
+
 ![Capture d'écran 2025-02-26 101141](https://github.com/user-attachments/assets/d6860170-c10a-4840-bc6d-7f7b8ecfac0e)
+
 Toujours dans le "etc/ssh/sshd_config"
 
 
