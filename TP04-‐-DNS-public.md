@@ -91,7 +91,19 @@ named.conf :
 
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
+
+dig @localhost www.google.com => REFUSED
+
+dig @localhost www.l2-9.ephec-ti.be => NOERROR
+
+
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
+
+dig @localhost www.l2-9.ephec-ti.be => NOERROR
+dig @localhost www.google.com => REFUSED
+
+=> ça veut dire que le serveur dns est bien configurer, il accepte et répond aux requêtes concernant sa zone (l2-9.ephec-ti.be) et refuse les requêtes concernant d'autres zone que la sienne. Comme avec www.google.com.
+
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
