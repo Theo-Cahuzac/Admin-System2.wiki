@@ -31,9 +31,14 @@ dns-project/
 ```
 **Méthode de configuration**
 
+Phase de test : Utilisez des bind mounts Docker pour mapper les fichiers de configuration et de zone.
+
+Phase de production : Intégrez les configurations validées dans une image Docker personnalisée, tout en montant le fichier de zone via un bind mount pour les mises à jour futures.
+
+
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
 ### Nom de domaine 
-
+`l2-7.ephec-ti.be`
 / 
 ## 1.2. Mise en place du serveur autoritaire
 
