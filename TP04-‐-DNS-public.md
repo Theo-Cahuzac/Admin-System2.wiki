@@ -18,9 +18,17 @@ Quelle sera votre hiérarchie de répertoires?
 ![Capture d'écran 2025-03-04 114135](https://github.com/user-attachments/assets/aee3ea92-7158-4d65-9297-560cf06fc531)
 
 **Votre repository Github et son Wiki**
-
+```
 Quelle structure allez-vous donner au repository et au wiki ?  
-
+dns-project/
+├── README.md
+├── config/
+│   ├── named.conf
+│   └── zones/
+├── docker/
+│   └── Dockerfile
+└── wiki/                   # Documentation détaillée
+```
 **Méthode de configuration**
 
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
