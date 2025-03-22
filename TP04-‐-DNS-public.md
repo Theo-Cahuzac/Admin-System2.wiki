@@ -33,7 +33,7 @@ Quelle procédure de gestion des configurations votre groupe a-t'il choisi ?
 
 Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
 
-- Il fonctionne bien.
+- Il fonctionne bien mais c'est comme n'importe quel dns donc un peu inutile pour l'instant.
 
 ### 1.2.2. Configuration du mode autoritaire 
 
