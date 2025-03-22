@@ -39,7 +39,7 @@ Phase de production : Intégrez les configurations validées dans une image Dock
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
 ### Nom de domaine 
 `l2-7.ephec-ti.be`
-/ 
+
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
