@@ -92,6 +92,8 @@ named.conf :
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
 
+named-checkconf et named-checkzone
+
 dig @localhost www.google.com => REFUSED
 
 dig @localhost www.l2-9.ephec-ti.be => NOERROR
