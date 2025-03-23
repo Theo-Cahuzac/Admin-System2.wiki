@@ -110,7 +110,16 @@ dig @localhost www.google.com => REFUSED
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
 - Documentez votre Dockerfile. 
+
+--- 
+
+![Capture d'écran 2025-03-23 122035](https://github.com/user-attachments/assets/7239d85e-85d0-4c1c-8e1d-5aa18a1b9ad5)
+
+---
+
 - Comment avez-vous validé votre image ? 
+
+Pas encore vraiment valider car je n'ai pas mis avec quel utilisateur le bind va se lancer et donc c'est apparament une mauvaise pratique car par défaut il se lancera dans le container avec le root. Mais quand j'essaie de modifier ça avec la commande (et ses variantes) : "CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]" Ca ne fonctionne plus.
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
