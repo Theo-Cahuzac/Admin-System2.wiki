@@ -155,10 +155,30 @@ Si vous avez mis en place un des bonus proposés, documentez votre travail ici.
 ## 2.1. Génération des clés et signature de la zone
 
 - Documentez les modifications effectuées
+
+---
+
+Ajout de "inline-signing yes;" et "dnssec-policy default" : 
+
+![Capture d'écran 2025-03-24 091801](https://github.com/user-attachments/assets/93759b07-43dc-4282-acf0-c048af1b58f5)
+
+---
+
 - Après redémarrage de votre serveur, quels changements observez-vous? 
+Plusieurs nouveaux fichiers est apparue. Dont l2-9.zone.signed qui contient les signatures pour mon fichier de zone.
+
+--- 
+Normalement dans les flag on devrait voir apparaitre le flag "ad" qui indique que le résolver confirme que les informations sont authentique (il est absent car on ne passe pas par un résolver mais bien directement par le serveur DNS).
+
+![Capture d'écran 2025-03-24 092222](https://github.com/user-attachments/assets/69b3d48f-c1f9-4cc8-9e63-21c84302dc20)
+
+---
+
 ## 2.2. Validation de la clé publique via la zone parente
 
 - Documentez la procédure de création du record DS
+Je n'arrive pas à créer le record DS pour l'instant
+
 - Reproduisez ici votre record DS. 
 
 ## 2.3. Tester la sécurisation d'une zone DNS
