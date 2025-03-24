@@ -40,30 +40,35 @@
 ## 1. Configuration de base d'un serveur web
 
 ### Configuration du premier site
-Fichier `/etc/nginx/sites-available/mon-site.conf` :
-```nginx
-server {
-    listen 80;
-    server_name web1.domain.tld;
+Fichier `/etc/nginx/nginx.conf
 
-    root /var/www/mon-site;
-    index index.html;
+---
 
-    location / {
-        try_files $uri $uri/ =404;
-    }
+![Capture d'écran 2025-03-24 150329](https://github.com/user-attachments/assets/3e9dbbf8-785f-49e3-b9e2-858acbfdb709)
 
-    access_log /var/log/nginx/mon-site-access.log;
-    error_log /var/log/nginx/mon-site-error.log;
-}
-'''
-```
+---
 
 
 - le Virtual Hosting
+
+---
+![Capture d'écran 2025-03-24 150334](https://github.com/user-attachments/assets/3a087c30-8c9a-4e20-8cd9-5406d1b27dab)
+
+---
+
 - la configuration des logs. 
 
+---
+
+
 Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le bon fonctionnement de chaque élément.   
+
+---
+
+![Capture d'écran 2025-03-24 145347](https://github.com/user-attachments/assets/79fb818d-4cc1-4d47-9291-ac5a1eabc127)
+![Capture d'écran 2025-03-24 145354](https://github.com/user-attachments/assets/8b644a3a-84c9-4239-9173-a31e1a79d172)
+
+---
 
 
 # 2. Site web dynamique
