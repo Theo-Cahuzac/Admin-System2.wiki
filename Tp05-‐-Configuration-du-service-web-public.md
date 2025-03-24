@@ -40,35 +40,31 @@
 ## 1. Configuration de base d'un serveur web
 
 ### Configuration du premier site
-Fichier `/etc/nginx/nginx.conf
-
----
-
-![Capture d'écran 2025-03-24 150329](https://github.com/user-attachments/assets/3e9dbbf8-785f-49e3-b9e2-858acbfdb709)
-
----
-
-
 - le Virtual Hosting
-
----
-![Capture d'écran 2025-03-24 150334](https://github.com/user-attachments/assets/3a087c30-8c9a-4e20-8cd9-5406d1b27dab)
-
----
-
 - la configuration des logs. 
+
+---
+### Fichier /etc/nginx/nginx.conf. Avec le virtual hosting et la config pour les logs 
+
+![Capture d'écran 2025-03-24 170901](https://github.com/user-attachments/assets/24bfc31d-7efa-43db-83bc-f4349d7c73d1)
+
 
 ---
 
 
 Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le bon fonctionnement de chaque élément.   
+Les deux sites sont accessibles et dans le même container grâce au virtual hosting.
+
+Les logs sont bien configuré pour voir toutes les infos nécessaires au logs.
 
 ---
 
 ![Capture d'écran 2025-03-24 145347](https://github.com/user-attachments/assets/79fb818d-4cc1-4d47-9291-ac5a1eabc127)
 ![Capture d'écran 2025-03-24 145354](https://github.com/user-attachments/assets/8b644a3a-84c9-4239-9173-a31e1a79d172)
-
+![Capture d'écran 2025-03-24 170654](https://github.com/user-attachments/assets/68565bc5-71a1-4b1d-912d-3b5e77954973)
 ---
+
+
 
 
 # 2. Site web dynamique
