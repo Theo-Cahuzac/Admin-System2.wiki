@@ -57,6 +57,7 @@ server {
     error_log /var/log/nginx/mon-site-error.log;
 }
 '''
+```
 
 
 - le Virtual Hosting
