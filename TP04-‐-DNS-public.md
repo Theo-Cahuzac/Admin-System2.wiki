@@ -107,6 +107,17 @@ dig @localhost www.google.com => REFUSED
 => ça veut dire que le serveur dns est bien configurer, il accepte et répond aux requêtes concernant sa zone (l2-9.ephec-ti.be) et refuse les requêtes concernant d'autres zone que la sienne. Comme avec www.google.com.
 
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
+
+---
+
+On est dans le named.conf à ce moment là : ![Capture d'écran 2025-03-24 090503](https://github.com/user-attachments/assets/08bd7c11-4ffa-460a-b5bd-03caaf9592af)
+
+On est dans le container à ce moment là : ![Capture d'écran 2025-03-24 090652](https://github.com/user-attachments/assets/2a475ca5-e2a3-4265-a496-6b06e1b58b91)
+
+On est dans le named.log à ce moment là : ![Capture d'écran 2025-03-24 090712](https://github.com/user-attachments/assets/5cb0d216-3035-480c-9150-cb577d098d66)
+
+---
+
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
 - Documentez votre Dockerfile. 
@@ -125,6 +136,7 @@ Pas encore vraiment valider car je n'ai pas mis avec quel utilisateur le bind va
 - Indiquez ici les deux Resource Records à transférer à la zone parente
 
 l2-9    IN    NS    ns.l2-9.ephec-ti.be. 
+
 ns.l2-9 IN    A     54.36.183.38
 
 - Montrez via des screenshots que la délégation fonctionne.  
