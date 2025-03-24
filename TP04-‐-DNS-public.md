@@ -123,6 +123,10 @@ Pas encore vraiment valider car je n'ai pas mis avec quel utilisateur le bind va
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
+
+l2-9    IN    NS    ns.l2-9.ephec-ti.be. 
+ns.l2-9 IN    A     54.36.183.38
+
 - Montrez via des screenshots que la délégation fonctionne.  
 
 ## 1.4. Validation du serveur autoritaire
