@@ -19,13 +19,15 @@
     - Fichiers Docker Compose
   - Structure :
     ```
-    web/
-    ├── nginx/
-    │   ├── sites-available/
-    │   └── sites-enabled/
-    ├── docker/
-    │   └── compose.yml
-    └── scripts/
+.
+├── Dockerfile
+├── blog
+│   └── index.html
+├── html
+├── nginx.conf
+└── www
+    ├── index.html
+    └── products.php
     ```
 - **Sur le VPS**:
   - Configuration Nginx dans `/etc/nginx/`
