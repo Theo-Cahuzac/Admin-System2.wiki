@@ -19,7 +19,6 @@
     - Fichiers Docker Compose
   - Structure :
     ```
-.
 ├── Dockerfile
 ├── blog
 │   └── index.html
