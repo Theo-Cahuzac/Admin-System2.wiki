@@ -27,6 +27,7 @@
 └── www
     ├── index.html
     └── products.php
+
     ```
 - **Sur le VPS**:
   - Configuration Nginx dans `/etc/nginx/`
