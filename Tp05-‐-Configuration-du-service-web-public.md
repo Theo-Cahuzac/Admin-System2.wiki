@@ -18,7 +18,8 @@
     - Scripts de déploiement (`deploy.sh`)
     - Fichiers Docker Compose
   - Structure :
-    ```
+
+```
 web
 ├── Dockerfile
 ├── blog
@@ -29,7 +30,7 @@ web
     ├── index.html
     └── products.php
 
-    ```
+```
 - **Sur le VPS**:
   - Configuration Nginx dans `/etc/nginx/`
   - Déploiement des sites web dans `/var/www/`
