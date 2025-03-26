@@ -16,11 +16,15 @@
 
 ```
 web
-├── Dockerfile
 ├── blog
 │   └── index.html
+├── db
+│   └── woodytoys.sql
+├── docker-compose.yml
 ├── html
 ├── nginx.conf
+├── php
+│   └── Dockerfile
 └── www
     ├── index.html
     └── products.php
