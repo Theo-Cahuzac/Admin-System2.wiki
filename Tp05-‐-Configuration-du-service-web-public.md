@@ -12,11 +12,6 @@
   - Accès restreint au réseau interne
 
 ### Organisation des fichiers de configuration
-- **Sur GitHub**:
-  - Répertoire `infra/web` contenant :
-    - Fichiers de configuration Nginx (`*.conf`)
-    - Scripts de déploiement (`deploy.sh`)
-    - Fichiers Docker Compose
   - Structure :
 
 ```
@@ -31,15 +26,7 @@ web
     └── products.php
 
 ```
-- **Sur le VPS**:
-  - Configuration Nginx dans `/etc/nginx/`
-  - Déploiement des sites web dans `/var/www/`
-  - Utilisation de liens symboliques pour activer les sites :
-    ```bash
-    ln -s /etc/nginx/sites-available/mon-site /etc/nginx/sites-enabled/
-    ```
 
----
 
 ## 1. Configuration de base d'un serveur web
 
