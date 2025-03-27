@@ -1,7 +1,7 @@
 # TP6 : Sécurisation du service web public
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Théo Cahuzac Thomas Girboux
+Date de réalisation : 27-03-25
 
 # 2. Sécurisation serveur
 
@@ -12,7 +12,7 @@ On ne peut se connecter au vps que grâce à des clées ssh.
 ports ouvert = 43 (dns), 80 (http), 443 (https), 64141 (pour ssh).
 
 Pour ce qui est des containers 
-Mis à jour, seul le container web est accessible depuis l'extérieur (port 80 et 443). sinon les containers sont dans un réseau personnalisé.
+Mis à jour, seul le container web est accessible depuis l'extérieur (port 80 et 443). sinon les containers sont dans un réseau personnalisé : web et php dans un réseau, php et la db dans un autre réseau.
 
 
 # 3. Sécurisation des données
@@ -20,7 +20,31 @@ Mis à jour, seul le container web est accessible depuis l'extérieur (port 80 e
 ## 3.1. Isolation de la base de données
 
 - Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.  
+
+Comme expliqué au dessus, nous avons créée deux réseaux distinct, un pour le web et  php et l'autre pour php et la db. pour éviter un accès direct de web sur la db.
+
+Dans le docker-compose on ajoute une ligne : 
+
+![Capture d'écran 2025-03-27 173433](https://github.com/user-attachments/assets/94d6530b-812f-448d-af29-180f095ca5d1)
+
+Là c'est pour php mais dans db on mettra juste dbphp_net et pou le web on mettra juste webphp_net.
+
+
 - Etablissez une procédure de validation de l'isolation de la base de données.  
+
+--- 
+
+![Capture d'écran 2025-03-27 174920](https://github.com/user-attachments/assets/894838e7-5b7a-430b-9dc5-e9f0280afee1)
+![Capture d'écran 2025-03-27 174934](https://github.com/user-attachments/assets/0b1b9a79-25af-42c6-a1eb-77302b4c2ceb)
+
+---
+
+✅ web ↔ php → OK
+
+✅ php ↔ db → OK
+
+❌ web ↔ db → Pas d'accès (comme prévu)
+
 
 ## 3.2. Configuration d'un utilisateur non privilégié
 
