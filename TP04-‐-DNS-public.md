@@ -144,8 +144,31 @@ ns.l2-9 IN    A     54.36.183.38
 ## 1.4. Validation du serveur autoritaire
 
 - Indiquez le screenshot avec l'état de validation Zonemaster
+
+---
+
+
+![Capture d'écran 2025-03-27 152353](https://github.com/user-attachments/assets/b3815eba-7055-40a8-8105-ebf5c3a39ee6)
+![Capture d'écran 2025-03-27 152422](https://github.com/user-attachments/assets/2cf882fd-4497-4bd0-b0c7-22a4926425a7)
+
+---
+
 - Expliquez avec vos mots ce que signifie chaque test
+Système: si le serveur dns fonctionne
+Basique:
+Adresse:
+Connectivité:
+Cohérence:
+DNSSEC: sert à vérifier le système de signatures numériques (mis en place et fonctionnelle).
+Délégation: 
+Serveur de nom:
+Syntaxe:
+Zone:
+
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
+DNSSEC : Ajout d'enregistrement NSEC
+
+
 
 ## 1.5. Pour aller plus loin [facultatif]
 
