@@ -5,7 +5,15 @@ Date de réalisation : ....................................
 
 # 2. Sécurisation serveur
 
-Documentez et faites le point ici sur l'état de sécurisation de votre serveur.  
+Documentez et faites le point ici sur l'état de sécurisation de votre serveur. 
+ 
+Pour ce qui est du VPS, le système est à jour, le port d'écoute ssh est modifié (64141), on a créer un utilisateur avec des droits restreint qui est celui qui lance les programmes (normalement). désactivation de connexion avec root Et configuration de pare-feu avec iptable (+ fail2ban).
+On ne peut se connecter au vps que grâce à des clées ssh.
+ports ouvert = 43 (dns), 80 (http), 443 (https), 64141 (pour ssh).
+
+Pour ce qui est des containers 
+Mis à jour, seul le container web est accessible depuis l'extérieur (port 80 et 443). sinon les containers sont dans un réseau personnalisé.
+
 
 # 3. Sécurisation des données
 
