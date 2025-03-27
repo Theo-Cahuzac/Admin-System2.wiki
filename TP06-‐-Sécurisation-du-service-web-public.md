@@ -49,6 +49,10 @@ Là c'est pour php mais dans db on mettra juste dbphp_net et pou le web on mettr
 ## 3.2. Configuration d'un utilisateur non privilégié
 
 - Documentez les modifications effectuées
+
+De base on à un utilisateur bind avec des accès restreint pour s'occuper de tout les containers.
+La on à ajouter un utilisateur restreint à la db
+
 - Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
 ## 3.3.  Backup de la DB
 
@@ -69,10 +73,25 @@ Là c'est pour php mais dans db on mettra juste dbphp_net et pou le web on mettr
 
 {: .question }
 >Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
+=> Un certificat auto-signé est comme évoqué par son nom, signé par le détenant du site lui même et non par une autorité supérieur. Donc ça peut tout a fait être un site malveillant. (pas de chaine de confiance).
 
 ### 4.1.2. Configuration de Nginx en HTTPS pour le virtualhost ```www```
 
-- Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
+- Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle. 
+
+---
+ 
+
+![Capture d'écran 2025-03-27 190924](https://github.com/user-attachments/assets/9a9addbf-af54-4180-a823-a037b968686f)
+
+==> problème : 
+![Capture d'écran 2025-03-27 191250](https://github.com/user-attachments/assets/5f1751f5-bffb-4de8-988c-4cba2f378f3a)
+
+
+![Capture d'écran 2025-03-27 191121](https://github.com/user-attachments/assets/40647f93-0a2b-4c1a-a3af-bf86264d3041)
+![Capture d'écran 2025-03-27 191136](https://github.com/user-attachments/assets/724214aa-9af6-4332-b548-08c9661c182f)
+
+---
 
 
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
