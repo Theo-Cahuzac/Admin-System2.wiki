@@ -200,6 +200,7 @@ Normalement dans les flag on devrait voir apparaitre le flag "ad" qui indique qu
 ## 2.2. Validation de la clé publique via la zone parente
 
 - Documentez la procédure de création du record DS
+
 Aller dans le dossier ou il y a la ksk, avec dnssec-dsfromkey j'ajoute en option le nom de ma clé : 
 - Reproduisez ici votre record DS. 
 --- 
