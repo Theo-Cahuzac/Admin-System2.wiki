@@ -191,7 +191,7 @@ Ajout de "inline-signing yes;" et "dnssec-policy default" :
 Plusieurs nouveaux fichiers est apparue. Dont l2-9.zone.signed qui contient les signatures pour mon fichier de zone.
 
 --- 
-Normalement dans les flag on devrait voir apparaitre le flag "ad" qui indique que le résolver confirme que les informations sont authentique (il est absent car on ne passe pas par un résolver mais bien directement par le serveur DNS).
+Normalement dans les flag on devrait voir apparaitre le flag "ad" qui indique que le résolver confirme que les informations sont authentique.
 
 ![Capture d'écran 2025-03-24 092222](https://github.com/user-attachments/assets/69b3d48f-c1f9-4cc8-9e63-21c84302dc20)
 
@@ -210,9 +210,34 @@ Aller dans le dossier ou il y a la ksk, avec dnssec-dsfromkey j'ajoute en option
 ## 2.3. Tester la sécurisation d'une zone DNS
 
  - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
+
+---
+![Capture d'écran 2025-03-29 134001](https://github.com/user-attachments/assets/1b7febc9-5697-4a1a-893a-85bb56874322)
+![Capture d'écran 2025-03-29 175209](https://github.com/user-attachments/assets/30638537-ceb0-45e2-92f2-7ef7a35d2336)
+![Capture d'écran 2025-03-29 175252](https://github.com/user-attachments/assets/60804bfd-0ef4-4c64-997b-200c3ba0124a)
+![Capture d'écran 2025-03-29 180255](https://github.com/user-attachments/assets/8f4bcacf-2723-4143-b3d2-888e8d9bf0d2)
+---
+
+J'ai eu beau faire tout ce que je pouvais, je n'ai pas réussi a avoir la zsk. Dans le cours il est mis d'utiliser inline-signing pour laisser bind gèrer les clés et avec cette config je n'avais que la clé zsk qui apparaissait et dans les dossier et avec la commande ci-dessus. 
+
+Après j'ai créer les deux clées moi-même mais même problème : 
+---
+![Capture d'écran 2025-03-28 101111](https://github.com/user-attachments/assets/b5907d64-e214-4706-828e-a78dff7a1735)
+![Capture d'écran 2025-03-28 101618](https://github.com/user-attachments/assets/8b9b1666-501b-4955-a91a-cb1628599f4b)
+---
+
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
+
+### dnssec-validation : 
+- dnssec-validation yes;  => active obligatoirement la validation DNSSEC
+- dnssec-validation no;   => la désactive, le serveur ne vérifiera pas les signatures
+- dnssec-validation auto;  => par défaut, vérifie si il peux
+
+### allow-dnssec-fallback : 
+- allow-dnssec-fallback yes;  => permet au résolveur de continuer a résoudre des requêtes même si la validation échoue
+- allow-dnssec-fallback no; => l'inverse
 
 # Pour aller plus loin (facultatif)
 
