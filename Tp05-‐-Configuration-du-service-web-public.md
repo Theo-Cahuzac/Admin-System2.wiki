@@ -121,13 +121,23 @@ while ($row = mysqli_fetch_array($result)) {
 </html>
 ```
 - Rédigez une procédure de validation et les scenarii qu'elle comporte.  
+1 Disponibilité du Site :
+> http://www.l2-9.ephec-ti.be
+> http://www.l2-9.ephec-ti.be/products.php
 
-http://www.l2-9.ephec-ti.be
-http://www.l2-9.ephec-ti.be/products.php
 ![Capture](https://github.com/user-attachments/assets/d4b15821-5514-41e7-bfdc-0f50836309fc)
+Connectivité Base de Données :
 
-- Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
-- Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
+2. Test de connexion depuis le conteneur PHP vers MariaDB.
+
+![Capture](https://github.com/user-attachments/assets/cafaaec9-c179-4183-9b72-fd13e714386b)
+![Capture](https://github.com/user-attachments/assets/011292e1-9bb2-4557-8b91-f71923863c65)
+
+3. Intégrité des Conteneurs :
+
+`docker ps --format "table {{.Names}}\t{{.Status}}"`
+
+![Capture](https://github.com/user-attachments/assets/7a982f18-ce77-44c7-9670-42803205663f)
 
 ```
 #docker-compose.yml
