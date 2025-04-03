@@ -101,10 +101,26 @@ Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtu
 {: .question}
 >1. Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
 	- Trouvez les trois challenges ACME proposés par let's encrypt, et le token utilisé 
+
+![Capture d'écran 2025-04-03 205905](https://github.com/user-attachments/assets/6c9bc39c-16c7-40b0-9a59-852c75eb228d)
+![Capture d'écran 2025-04-03 205942](https://github.com/user-attachments/assets/8e9ed47a-0b3c-4b13-a12f-4fc8b0f706e8)
+
+
 	- Trouvez la configuration nginx temporaire utilisée par certbot pour répondre au challenge
 	- Quelle est l'URL où se trouve le token sur votre serveur nginx? 
 	- Voyez-vous le certificat reçu? De combien de parties se compose-t-il? 
+---
+
+![Capture d'écran 2025-04-03 210858](https://github.com/user-attachments/assets/ecd6e1c7-f737-42d5-95ed-556623ea60fe)
+---
+
+en 3 partie
+
 	- Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
+
+=> stocker dans /etc/letsencrypt/live/www.l2-9.ephec-ti.be
+
+
 >2. Vérifiez votre configuration ```nginx```: qu'est ce qui a changé? 
 >3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
 >4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
@@ -115,3 +131,8 @@ Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtu
 ## 4.3.  Obtention manuelle d'un certificat pour le domaine
 
 Si vous avez réalisé l'obtention d'un certificat wildcard, documentez la procédure et prouvez qu'elle fonctionne sur votre domaine (par ex. via des screenshots). 
+
+![Capture d'écran 2025-04-03 225259](https://github.com/user-attachments/assets/09b0f51a-7d77-4ae1-9880-749451f6a2ee)
+
+
+
