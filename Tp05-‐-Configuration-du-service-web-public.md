@@ -67,8 +67,53 @@ Les logs sont bien configuré pour voir toutes les infos nécessaires au logs.
 - Rédigez une procédure de validation et les scenarii qu'elle comporte.  
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
+'''
+networks:
+  webphp_net:
+  dbphp_net:
 
+services:
+  web:
+    image: nginx:stable
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./html:/var/www/html
+      - ./certificate:/etc/certificate
+    networks:
+      - webphp_net
+    container_name: web
+    depends_on:
+      - php
 
+  php:
+    build: ./php
+    volumes:
+      - ./html/www:/var/www/html/www
+    networks:
+      - webphp_net
+     - dbphp_net
+    env_file:
+      - db.env
+    container_name: php
+    depends_on:
+      - db
 
+  db:
+    image: mariadb:10.6
+    env_file:
+      - db.env
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d
+      - maria-db:/var/lib/mysql
+      - ./my-resolve.cnf:/etc/mysql/conf.d/my-resolve.cnf
+    container_name: db
+    networks:
+      - dbphp_net
 
+volumes:
+  maria-db:
+```
 
