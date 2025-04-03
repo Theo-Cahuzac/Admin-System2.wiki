@@ -64,7 +64,67 @@ Les logs sont bien configuré pour voir toutes les infos nécessaires au logs.
 # 2. Site web dynamique
 
 - Documentez la mise en oeuvre de votre site web dynamique.  
+
+```
+#woodytoys.sql                              
+USE woodytoys;
+
+CREATE TABLE products (id mediumint(8) unsigned NOT NULL auto_increment,product_name varchar(255) default NULL,product_price varchar(255) default NULL,PRIMARY KEY (id)) AUTO_INCREMENT=1;
+
+INSERT INTO products (product_name,product_price) VALUES ("Set de 100 cubes multicolores","50"),("Yoyo","10"),("Circuit de billes","75"),("Arc à flèches","20"),("Maison de poupées","150");
+```
+
+```
+<html>
+<style>
+   table,
+   th,
+  td {
+     padding: 10px;
+     border: 1px solid black;
+     border-collapse: collapse;
+  }
+</style>
+
+<title>Catalogue WoodyToys</title>
+</head>
+
+<body>
+<h1>Catalogue WoodyToys</h1>
+
+<?php
+$dbname = getenv('MYSQL_DATABASE');
+$dbuser = getenv('MYSQL_USER');
+$dbpass = getenv('MYSQL_PASSWORD');
+$dbhost = 'db';
+$connect = mysqli_connect($dbhost, $dbuser, $dbpass) or die("Unable to connect to '$dbhost'");
+mysqli_select_db($connect,$dbname) or die("Could not open the database '$dbname'");
+$result = mysqli_query($connect,"SELECT id, product_name, product_price FROM products");
+?>
+
+<table>
+<tr>
+ <th>Numéro de produit</th>
+ <th>Descriptif</th>
+ <th>Prix</th>
+</tr>
+
+<?
+while ($row = mysqli_fetch_array($result)) {
+  printf("<tr><th>%s</th> <th>%s</th> <th>%s</th></tr>", $row[0], $row[1],$row[2]);
+}
+?>
+
+</table>
+</body>
+</html>
+```
 - Rédigez une procédure de validation et les scenarii qu'elle comporte.  
+
+http://www.l2-9.ephec-ti.be
+http://www.l2-9.ephec-ti.be/products.php
+![Capture](https://github.com/user-attachments/assets/d4b15821-5514-41e7-bfdc-0f50836309fc)
+
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
 
