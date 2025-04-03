@@ -69,7 +69,6 @@ Les logs sont bien configuré pour voir toutes les infos nécessaires au logs.
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
 
 '''
-
 networks:
   webphp_net:
   dbphp_net:
