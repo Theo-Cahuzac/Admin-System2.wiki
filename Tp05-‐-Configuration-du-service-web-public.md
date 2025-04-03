@@ -122,7 +122,9 @@ while ($row = mysqli_fetch_array($result)) {
 ```
 - Rédigez une procédure de validation et les scenarii qu'elle comporte.  
 1 Disponibilité du Site :
+
 > http://www.l2-9.ephec-ti.be
+
 > http://www.l2-9.ephec-ti.be/products.php
 
 ![Capture](https://github.com/user-attachments/assets/d4b15821-5514-41e7-bfdc-0f50836309fc)
