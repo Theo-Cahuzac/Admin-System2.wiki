@@ -75,6 +75,7 @@ INSERT INTO products (product_name,product_price) VALUES ("Set de 100 cubes mult
 ```
 
 ```
+#products.php
 <html>
 <style>
    table,
