@@ -152,6 +152,14 @@ ns.l2-9 IN    A     54.36.183.38
 ![Capture d'écran 2025-03-27 152422](https://github.com/user-attachments/assets/2cf882fd-4497-4bd0-b0c7-22a4926425a7)
 
 ---
+## Problèmes inconnus : 
+--- 
+![Capture d'écran 2025-04-04 091535](https://github.com/user-attachments/assets/104e6568-7ffa-4ea0-a066-1a754514520d)
+![Capture d'écran 2025-04-04 091555](https://github.com/user-attachments/assets/7e61838f-ae43-41ab-b1ea-336abca37b9f)
+---
+
+
+
 
 - Expliquez avec vos mots ce que signifie chaque test
 Système: si le serveur dns fonctionne
