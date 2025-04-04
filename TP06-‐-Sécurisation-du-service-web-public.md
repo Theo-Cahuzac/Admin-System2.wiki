@@ -134,5 +134,6 @@ Si vous avez réalisé l'obtention d'un certificat wildcard, documentez la proc�
 
 ![Capture d'écran 2025-04-03 225259](https://github.com/user-attachments/assets/09b0f51a-7d77-4ae1-9880-749451f6a2ee)
 
+![Capture d'écran 2025-04-04 084404](https://github.com/user-attachments/assets/020c7cdf-8699-4080-89ee-7cea24e2ca6d)
 
 
