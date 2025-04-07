@@ -1,7 +1,7 @@
 # TP7 : Sécurisation du service mail
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Théo Cahuzac Thomas Girboux
+Date de réalisation : 07/04/2025
 
 # Introduction
 
@@ -14,6 +14,15 @@ Documentez brièvement la répartition de vos services sur les différents VPS, 
 - Documentez brièvement les étapes principales de la configuration, afin de pouvoir la reproduire en cas de problème.  
 - Indiquez les tests effectués pour vérifier le bon fonctionnement du service mail, sous forme d'une procédure de validation. 
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
+
+Entrer ces commandes : `DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master" `
+`wget "${DMS_GITHUB_URL}/compose.yaml" `
+`wget "${DMS_GITHUB_URL}/mailserver.env`"
+
+ce qui nous donnes deux fichier : "compose.yaml" et "mailserver.env"
+
+Il faut d'abord modifier le compose et mettre le nom de notre mx
+
 
 ### Réponses aux questions
 
