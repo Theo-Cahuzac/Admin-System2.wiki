@@ -79,6 +79,7 @@ ssl_certificate /etc/letsencrypt/live/l2-9.ephec-ti.be/fullchain.pem;
         index index.html;
         root /var/www/html/www;
     }
+}
 ```
 ## Symptome
 ### Symptôme 1 - Logs PHP
