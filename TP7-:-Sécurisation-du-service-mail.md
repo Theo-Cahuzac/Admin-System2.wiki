@@ -52,6 +52,30 @@ Le service nous laisse 120 secondes pour entrer un user, on en rentre 2 et un al
 ![Capture d'écran 2025-04-13 101911](https://github.com/user-attachments/assets/52b9de27-31d0-4774-a376-3d21122d6a07)
 ---
 
+Tout d'abord on test voir si MXtoolbox sait reconnaitre notre service mail et la réponse est oui : 
+--- 
+![Screenshot from 2025-04-13 10-02-38](https://github.com/user-attachments/assets/3e30b23a-17f2-448b-b770-353652e15ff0)
+--- 
+
+Ensuite nous allons tester voir si le service fonctionne bien en se connectant à nos 2 boites mail via thunderbird. Et en envoyant des mails.
+
+configuration des comptes mails
+---
+![Screenshot from 2025-04-13 09-49-42](https://github.com/user-attachments/assets/37036c93-22a5-4157-a132-14b225c22ed8)
+---
+
+Réception du 1 mail de user2, depuis user1 : 
+---
+![Screenshot from 2025-04-13 09-53-23](https://github.com/user-attachments/assets/1ba1ad11-2829-4670-ac82-d9a483194db9)
+
+---
+
+Réception du mail de user1 depuis user2 : 
+---
+![Screenshot from 2025-04-13 09-56-52](https://github.com/user-attachments/assets/2342f857-5eaa-4eeb-b649-dda44fa5be99)
+
+---
+
 
 ### Réponses aux questions
 
