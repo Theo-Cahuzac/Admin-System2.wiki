@@ -24,7 +24,6 @@ Web
 │   └── nginx-selfsigned.key
 ├── db
 │   └── woodytoys.sql
-├── db.env
 ├── docker-compose.yml
 ├── html
 │   ├── blog
@@ -39,7 +38,6 @@ Web
 │   └── nginx.conf.save
 └── php
     └── Dockerfile
-
 ```
 ## Symptome
 ### Symptôme 1 - Logs PHP
