@@ -1,4 +1,4 @@
-# Bug Report: PHP Files Served as Raw Text Over HTTPS
+# Bug Report: Fichiers PHP affichés en texte brut sur HTTPS
 Descriptif du Bug
 Résultat attendu: Les fichiers PHP doivent être exécutés et retourner du HTML généré.
 
