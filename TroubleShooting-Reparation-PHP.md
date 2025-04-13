@@ -44,6 +44,8 @@ docker exec web nginx -T | grep "server_name www.l2-9.ephec-ti.be" -A 10
 
 ![Screenshot 2025-04-13 143100](https://github.com/user-attachments/assets/f94256eb-785d-4c0d-9a71-610f78ae67ad)
 
+Ceci nos indique que : Dans la sortie de la configuration de Nginx, le bloc serveur HTTPS pour www.l2-9.ephec-ti.be ne contient pas le bloc location ~* \.php$
+
 # Explication du Problème
 
 ### Cause Racine
