@@ -173,12 +173,31 @@ les mail s'envoie bien mais sont toujours dans les spams.
 ---
 ![Capture d'écran 2025-04-13 114056](https://github.com/user-attachments/assets/a917f322-47f8-481c-a3eb-28b2c1cf306d)
 ---
+
+
 ### 2.2.3. DKIM
 
 - Documentez brièvement les étapes de mise en place du DKIM. 
 - Validez cette configuration en montrant un en-tête de mail
 - Montrez et commentez le résultat de l'analyse DKIM Validator. 
 
+D'abord on se rend compte qu'on a de la chance car tout est déjà installer dans le container et on va pas devoir passer 4h a débuger tout. Ensuite on tape la commande : 
+`docker exec -it mailserver setup config dkim` qui va créer les clées dans le container mais on peux y acceder depuis le vps via les volumes créer au tout début. 
+
+=> 
+
+--- 
+![Capture d'écran 2025-04-13 140811](https://github.com/user-attachments/assets/75df46f0-733d-4848-8c62-6ccb6826bc90)
+
+---
+
+On copie tout ce qui à dans le fichier et on le colle dans le fichier de zone dns sans oublier d'incrémenter le serial number (ce que je fait souvent).
+
+voilà ca fonctionne : 
+---
+![Capture d'écran 2025-04-13 140512](https://github.com/user-attachments/assets/a33876cd-c3e4-4974-ae8a-0f8d747cfb2d)
+
+---
 ### 2.2.4. DMARC
 
 
