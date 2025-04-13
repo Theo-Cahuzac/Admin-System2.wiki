@@ -52,12 +52,8 @@ Le service nous laisse 120 secondes pour entrer un user, on en rentre 2 et un al
 ![Capture d'écran 2025-04-13 101911](https://github.com/user-attachments/assets/52b9de27-31d0-4774-a376-3d21122d6a07)
 ---
 
-Tout d'abord on test voir si MXtoolbox sait reconnaitre notre service mail et la réponse est oui : 
---- 
-![Screenshot from 2025-04-13 10-02-38](https://github.com/user-attachments/assets/3e30b23a-17f2-448b-b770-353652e15ff0)
---- 
 
-Ensuite nous allons tester voir si le service fonctionne bien en se connectant à nos 2 boites mail via thunderbird. Et en envoyant des mails.
+Nous allons tester voir si le service fonctionne bien en se connectant à nos 2 boites mail via thunderbird. Et en envoyant des mails.
 
 configuration des comptes mails
 ---
@@ -82,6 +78,25 @@ Réception du mail de user1 depuis user2 :
 1. Comment sont gérés les utilisateurs?  Via les utilisateurs Unix, un fichier, une DB? 
 2. Quel est le format de mailbox utilisé?  
 
+1)
+les utilisateurs sont gèrer avec une db, si l'on se rend dans le container et dans le dossier /etc/dovecot : 
+---
+![Capture d'écran 2025-04-13 103201](https://github.com/user-attachments/assets/1f6d8ed6-dc0e-463b-b6a6-0f87376a59ad)
+---
+
+par exemple, dbuser contient les différents utilisateurs du service mail, avec le mots de passe chiffré. C'est utilisé par Dovecot pour l'authentification en IMAP.
+
+
+2)
+Pour ce qui est du format, le service utilise maildir. 
+
+Ou chaque user à son propre répertoire avec ses fichiers (pas très différent des autres). 
+
+---
+![Capture d'écran 2025-04-13 104602](https://github.com/user-attachments/assets/dd5fe9a0-f696-4b42-92b2-a79eb23bcdef)
+![Capture d'écran 2025-04-13 104317](https://github.com/user-attachments/assets/8b5bc661-acfc-46a0-97bb-24e511cb5b45)
+---
+
 
 # 2. Sécurisation du service mail
 
@@ -89,11 +104,17 @@ Réception du mail de user1 depuis user2 :
 ## 2.1. Analyse du chiffrement TLS
 
 ### Réponses aux questions
+---
+![Capture d'écran 2025-04-13 110356](https://github.com/user-attachments/assets/6759bda6-9272-4d22-b253-df91fb8b725d)
+---
 
 - Indiquez et analyser les ports ouverts pour le chiffrement du mail
 - Analysez votre capture WiresharkDémarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.  
 	- Pour l'envoi, quel est le numéro de port utilisé?  S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
 	- Même question pour la réception.  
+
+Pour l'instant que ce soit pour l'envoie ou la réception le port du vps est le 465 (SMPTS donc du TLS implicite)
+=> trame 863
 
 ### Bonus
 Documentez les éventuels bonus mis en place.  
