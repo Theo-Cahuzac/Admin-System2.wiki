@@ -150,7 +150,7 @@ server {
 
 ### Procédure
 
-Accéder à https://www.l1-3.ephec-ti.be/test.php (doit afficher la sortie de phpinfo()).
+Accéder à https://www.l2-9.ephec-ti.be/products.php
 
 
 ### Résultats
