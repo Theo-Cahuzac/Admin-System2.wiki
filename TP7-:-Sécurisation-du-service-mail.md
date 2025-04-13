@@ -17,18 +17,40 @@ Documentez brièvement la répartition de vos services sur les différents VPS, 
 - Indiquez les tests effectués pour vérifier le bon fonctionnement du service mail, sous forme d'une procédure de validation. 
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
 
-Nous avons d'abord ajouter les Resources Records nécéssaire : 
---- 
+Nous avons d'abord ajouter les Resources Records nécéssaire :
+
+C'est à dire, le MX et le A vers l'addresse ip du vps. 
 
 --- 
+![Capture d'écran 2025-04-13 100629](https://github.com/user-attachments/assets/d019e222-543e-442f-ae68-afd9166d7295)
+--- 
 
-Entrer ces commandes : `DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master" `
+on a entré ces commandes pour avoir le container avec le service mail. + 2 fichiers important : compose.yaml et mailserver.env
+=>
+`DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master" `
 `wget "${DMS_GITHUB_URL}/compose.yaml" `
 `wget "${DMS_GITHUB_URL}/mailserver.env`"
 
 ce qui nous donnes deux fichier : "compose.yaml" et "mailserver.env"
 
-Il faut d'abord modifier le compose et mettre le nom de notre mx
+J'ai copier le contenu du compose.yaml et je l'ai coller dans un docker-compose.yml puis j'ai déplacer le compose.yaml vers un dossier "compose" pour avoir une "sauvegarde" au cas ou une erreur se produit.
+
+dans le docker-compose.yml j'ai ajouté ces lignes : 
+`- /etc/letsencrypt:/etc/letsencrypt,
+     environment:
+      SSL_TYPE: "letsencrypt"`
+
+pour donner au service les clées letsencrypt et préciser qu'il doit les utiliser.
+
+
+On fait ensuite un `docker-compose up --build`
+
+Le service nous laisse 120 secondes pour entrer un user, on en rentre 2 et un alias avec le postmaster.
+---
+![Capture d'écran 2025-04-13 101742](https://github.com/user-attachments/assets/07b940af-69ab-4d76-9de7-4670620a1d2a)
+![Capture d'écran 2025-04-13 101758](https://github.com/user-attachments/assets/f83939c7-2741-4ed6-9d32-e9e735b44e0b)
+![Capture d'écran 2025-04-13 101911](https://github.com/user-attachments/assets/52b9de27-31d0-4774-a376-3d21122d6a07)
+---
 
 
 ### Réponses aux questions
