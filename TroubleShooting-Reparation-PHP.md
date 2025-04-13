@@ -93,7 +93,7 @@ ssl_certificate /etc/letsencrypt/live/l2-9.ephec-ti.be/fullchain.pem;
 
 docker logs nginx_container | grep "GET /products.php"
 
-![Screenshot 2025-04-13 142048](https://github.com/user-attachments/assets/668a6728-3101-4cff-9b2b-8a0fd8da078a)
+![Screenshot 2025-04-13 142048](https://github.com/user-attachments/assets/bf71ff55-2c39-45ce-93d4-f02cdde55059)
 
 Ceci nous indique que:
 * Nginx a acheminé avec succès la requête, mais ne confirme pas l'exécution de PHP.
