@@ -86,8 +86,9 @@ server {
 
 Accéder à https://www.l1-3.ephec-ti.be/test.php (doit afficher la sortie de phpinfo()).
 
-Vérifier les logs Nginx pour confirmer le traitement PHP.
 
 ### Résultats
 
+![Screenshot 2025-04-13 144538](https://github.com/user-attachments/assets/a441f171-b6ad-4db6-b29e-f25e35a61a17)
 
+Nous constatons que le site parvient à accéder à la base de données et que l'erreur est résolue.
