@@ -134,6 +134,16 @@ Documentez et commentez le résultat MXToolbox de cette étape.
 - Documentez et commentez le résultat MXToolbox de cette étape.  
 - Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
 
+==>
+---
+![Capture d'écran 2025-04-13 114534](https://github.com/user-attachments/assets/e5986075-aeb7-4722-8a8f-15016ae5387c)
+---
+
+les mail s'envoie bien mais sont toujours dans les spams.
+
+---
+![Capture d'écran 2025-04-13 114056](https://github.com/user-attachments/assets/a917f322-47f8-481c-a3eb-28b2c1cf306d)
+---
 ### 2.2.3. DKIM
 
 - Documentez brièvement les étapes de mise en place du DKIM. 
