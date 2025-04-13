@@ -159,6 +159,8 @@ Si l'on refait les mêmes commandes qui plus haut, nous pouvons voir des répons
 ![Capture d'écran 2025-04-13 163708](https://github.com/user-attachments/assets/d679a76a-50e0-46d5-bfee-aa70a7d518de)
 ---
 
+=> 200 qui signifie que la requête GET vers le serveur à bien fonctionner
+
 ### Résultats
 
 ![Screenshot 2025-04-13 144538](https://github.com/user-attachments/assets/a441f171-b6ad-4db6-b29e-f25e35a61a17)
