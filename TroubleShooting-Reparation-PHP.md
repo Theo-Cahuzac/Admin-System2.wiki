@@ -2,16 +2,11 @@
 Descriptif du Bug
 Résultat attendu: Les fichiers PHP doivent être exécutés et retourner du HTML généré.
 
-Résultat obtenu: Le code source PHP s'affiche en clair dans le navigateur.
+Résultat obtenu: 
+
+![Screenshot 2025-04-13 142048](https://github.com/user-attachments/assets/3c240d4d-7bc7-436d-89ab-6c62837f8902)
 
 Contexte: Problème sur le serveur Nginx avec le virtual host HTTPS (port 443).
-
-Environnement Technique
-Infrastructure:
-
-Serveur Nginx (reverse proxy)
-
-Conteneur PHP-FPM (service php:9000)
 
 Configurations:
 
@@ -25,20 +20,17 @@ Accéder à https://www.l2-9.ephec-ti.be/products.php
 Observer l'affichage du code PHP au lieu du contenu généré.
 
 # Analyse du Problème
-Symptôme 1 - Test HTTPS direct
-Commande: Accès via curl https://www.l2-9.ephec-ti.be/products.php
+## Symptôme 1 - Logs PHP
+docker logs nginx_container | grep "GET /products.php"
 
-Résultat:
+![Screenshot 2025-04-13 142048](https://github.com/user-attachments/assets/668a6728-3101-4cff-9b2b-8a0fd8da078a)
 
-Run HTML
-Conclusion: Nginx ne traite pas les fichiers PHP en HTTPS.
+Indique que Nginx a acheminé avec succès la requête, mais ne confirme pas l'exécution de PHP.
+## Symptôme 2 - PHP-FPM Connectivity
 
-Symptôme 2 - Vérification Configuration Nginx
-Commande: nginx -T (sur le serveur)
-
-Résultat: Le bloc server sur le port 443 ne contient pas de directive location pour les fichiers PHP.
-
-Conclusion: La configuration PHP-FPM est manquante pour le vhost HTTPS.
+## Symptome 3 - Analyse du configuration nginx
+Résultat attendu : Inclut le bloc location~* \.php$ sous le serveur HTTPS.
+docker exec web nginx -T | grep "server_name www.l2-9.ephec-ti.be" -A 10
 
 Explication du Problème
 Cause Racine
