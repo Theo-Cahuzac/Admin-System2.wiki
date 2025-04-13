@@ -20,19 +20,16 @@ Fichier Nginx: nginx.conf
 Certificats Let's Encrypt utilisés
 
 Étapes de Reproduction
-Accéder à https://www.l1-3.ephec-ti.be/fichier.php
+Accéder à https://www.l2-9.ephec-ti.be/products.php
 
 Observer l'affichage du code PHP au lieu du contenu généré.
 
 # Analyse du Problème
 Symptôme 1 - Test HTTPS direct
-Commande: Accès via curl https://www.l1-3.ephec-ti.be/test.php
+Commande: Accès via curl https://www.l2-9.ephec-ti.be/products.php
 
 Résultat:
 
-html
-Copy
-<?php phpinfo(); ?>
 Run HTML
 Conclusion: Nginx ne traite pas les fichiers PHP en HTTPS.
 
