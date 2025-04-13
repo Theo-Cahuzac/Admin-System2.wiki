@@ -8,12 +8,19 @@ Date de réalisation : 07/04/2025
 # Environnement de travail et organisation
 
 Documentez brièvement la répartition de vos services sur les différents VPS, et notamment le service mail.  
+
+=> Pour l'instant nos services sont toujours sur le même vps
  
 # 1.  Mise en place du service mail
 
 - Documentez brièvement les étapes principales de la configuration, afin de pouvoir la reproduire en cas de problème.  
 - Indiquez les tests effectués pour vérifier le bon fonctionnement du service mail, sous forme d'une procédure de validation. 
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
+
+Nous avons d'abord ajouter les Resources Records nécéssaire : 
+--- 
+
+--- 
 
 Entrer ces commandes : `DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master" `
 `wget "${DMS_GITHUB_URL}/compose.yaml" `
