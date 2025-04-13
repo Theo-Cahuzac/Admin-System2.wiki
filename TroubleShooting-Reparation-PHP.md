@@ -152,6 +152,12 @@ server {
 
 Accéder à https://www.l2-9.ephec-ti.be/products.php
 
+Si l'on refait les mêmes commandes qui plus haut, nous pouvons voir des réponses différentes : 
+
+---
+![Capture d'écran 2025-04-13 163536](https://github.com/user-attachments/assets/3f70c205-96d6-4c36-aba2-2c0505dd8620)
+![Capture d'écran 2025-04-13 163708](https://github.com/user-attachments/assets/d679a76a-50e0-46d5-bfee-aa70a7d518de)
+---
 
 ### Résultats
 
