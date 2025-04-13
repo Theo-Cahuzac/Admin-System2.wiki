@@ -113,8 +113,13 @@ Ou chaque user à son propre répertoire avec ses fichiers (pas très différent
 	- Pour l'envoi, quel est le numéro de port utilisé?  S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
 	- Même question pour la réception.  
 
-Pour l'instant que ce soit pour l'envoie ou la réception le port du vps est le 465 (SMPTS donc du TLS implicite)
+Pour l'instant que ce soit pour l'envoie ou la réception le port utilisé pour l'échange avec le vps est le 465 (SMPTS donc du TLS implicite)
 => trame 863
+=> pas de SMTP en clair avec un EHLO ou autre.
+
+---
+![Capture d'écran 2025-04-13 111559](https://github.com/user-attachments/assets/1a8bc057-26f5-4256-82af-dbbcef5f87ce)
+---
 
 ### Bonus
 Documentez les éventuels bonus mis en place.  
