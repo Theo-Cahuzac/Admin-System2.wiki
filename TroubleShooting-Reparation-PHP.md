@@ -1,6 +1,6 @@
 # Bug Report: Fichiers PHP affichés en texte brut sur HTTPS
 
-Descriptif du Bug: Les Re
+Descriptif du Bug: Les fichiers PHP ne sont pas exécutés et retourne brut.
 
 Résultat attendu: Les fichiers PHP doivent être exécutés et retourner du HTML généré.
 
