@@ -81,6 +81,13 @@ ssl_certificate /etc/letsencrypt/live/l2-9.ephec-ti.be/fullchain.pem;
     }
 }
 ```
+**Logiciels utilisés**
+
+* Debian GNU/Linux 12 (bookworm), Kernel Linux 6.1.0-31-cloud-amd64
+* Docker v20.10.24+dfsg1, build 297e128
+* Nginx (version stable)
+* Bind9 v9.18
+
 ## Symptome
 ### Symptôme 1 - Logs PHP
 
