@@ -198,6 +198,17 @@ voilà ca fonctionne :
 ![Capture d'écran 2025-04-13 140512](https://github.com/user-attachments/assets/a33876cd-c3e4-4974-ae8a-0f8d747cfb2d)
 
 ---
+
+
+
+=> voilà l'en-tête d'un mail que je viens d'envoyer, et on peut voir la section "DKIM-Signature:..."
+---
+![Screenshot from 2025-04-13 14-33-16](https://github.com/user-attachments/assets/552efccc-6e0f-418a-b173-53263369ccf1)
+---
+
+
+Je ferait après le commentaire de MXtoolBo parce que ca prend une plombe.
+
 ### 2.2.4. DMARC
 
 
