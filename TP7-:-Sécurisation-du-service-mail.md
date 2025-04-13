@@ -139,6 +139,35 @@ Documentez et commentez le résultat MXToolbox de cette étape.
 ![Capture d'écran 2025-04-13 114534](https://github.com/user-attachments/assets/e5986075-aeb7-4722-8a8f-15016ae5387c)
 ---
 
+**SPF Record Published** : ok si il y à un enregistrement SPF publié dans le dns du domain ("l2-9.ephce-ti.be. IN TXT "v=spf1 mx -all" dans notre fichier de zone).
+
+**SPF Record Deprecated** : Vérifie si on utilise une version obsolète et plus supporter. Si ok = pas obsolète.
+
+**SPF Multiple Records** : Vérifie si on a pas trop d'enregistrement SPF (idéal est d'en avoir que un, au dela ça créer des erreurs).
+
+**SPF Containes characters after ALL** : Vérifie si "all" est bien le dernier élément de SPF ("l2-9.ephce-ti.be. IN TXT "v=spf1 mx -all" => c'est le cas).
+
+**SPF Syntax Check** : Vérifie si la syntaxe est correct, oui elle l'est.
+
+**SPF Included Lookups** : Limite a 10 et on respecte cette limite. 
+
+**SPF Recursive Loop** : est-ce que il y à une boucle récursive avec l'inclusion ("include"). Mais on ne fait pas d'inclusion donc non
+
+**SPF Duplicate Include** : est-ce que il y à des inclusions en double, mais on a pas d'inclusion donc non => ok.
+
+**SPF Type PTR Check** : Est-ce que il y a un mécanisme de type PTR, aucun c'est présent donc ok.
+
+**SPF Void Lookups** : pas de recherche ni de réponses vide donc ok
+
+**SPF MX Resource Records** : Enregistrements MX bien configuré => ok
+
+**SPF Record Null Value** : Est-ce que les recherches dns renvoient des valeurs null, non => ok
+
+
+
+
+
+
 les mail s'envoie bien mais sont toujours dans les spams.
 
 ---
