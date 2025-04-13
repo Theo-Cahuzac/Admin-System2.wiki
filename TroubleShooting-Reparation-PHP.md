@@ -15,8 +15,34 @@ Accéder à https://www.l2-9.ephec-ti.be/products.php
 Observer l'affichage du code PHP au lieu du contenu généré.
 
 # Analyse du Problème
+## Infrastructue:
+```
+Web
+├── certificate
+│   ├── nginx-selfsigned.crt
+│   ├── nginx-selfsigned.csr
+│   └── nginx-selfsigned.key
+├── db
+│   └── woodytoys.sql
+├── db.env
+├── docker-compose.yml
+├── html
+│   ├── blog
+│   │   └── index.html
+│   └── www
+│       ├── index.html
+│       └── products.php
+├── my-resolve.cnf
+├── nginx
+│   ├── Dockerfile
+│   ├── nginx.conf
+│   └── nginx.conf.save
+└── php
+    └── Dockerfile
 
-## Symptôme 1 - Logs PHP
+```
+## Symptome
+### Symptôme 1 - Logs PHP
 
 docker logs nginx_container | grep "GET /products.php"
 
@@ -25,7 +51,7 @@ docker logs nginx_container | grep "GET /products.php"
 Ceci nous indique que:
 * Nginx a acheminé avec succès la requête, mais ne confirme pas l'exécution de PHP.
 
-## Symptôme 2 - PHP-FPM Connectivity
+### Symptôme 2 - PHP-FPM Connectivity
 
 docker exec web curl -I http://php:9000
 
@@ -37,7 +63,7 @@ Ceci nos indique que :
 
 * PHP-FPM a rejeté la requête parce qu'il attend le protocole FastCGI, et non le HTTP brut.
 
-## Symptome 3 - Analyse du configuration nginx
+### Symptome 3 - Analyse du configuration nginx
 Résultat attendu : Inclut le bloc location~* \.php$ sous le serveur HTTPS.
 
 docker exec web nginx -T | grep "server_name www.l2-9.ephec-ti.be" -A 10
