@@ -206,8 +206,10 @@ voilà ca fonctionne :
 ![Screenshot from 2025-04-13 14-33-16](https://github.com/user-attachments/assets/552efccc-6e0f-418a-b173-53263369ccf1)
 ---
 
-
-Je ferait après le commentaire de MXtoolBo parce que ca prend une plombe.
+Test MXToolBox : 
+- DKIM Record Published : L'enregistrement DKIM est bien publié dans le dns au bon emplacement (l2-9._domainkey.ephec-ti.be).
+- DKIM Syntax Check : l'enregistrement est avec la bonne syntaxe/bon format.
+-DKIM Public Key Check : regarde si une Clé publique valide est présente. Elle est obligatoire pour que les serveurs de réception sachent vérifier les signatures ajoutées aux mails.
 
 ### 2.2.4. DMARC
 
