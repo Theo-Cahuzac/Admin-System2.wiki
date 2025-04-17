@@ -216,10 +216,18 @@ Test MXToolBox :
 
 - Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.  
 - Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
-Après avoir été sur le site      et remplie les paramètre souhaiter le site donne l'enregistrement à mettre dans le fichier de zone.
+Après avoir été sur le site :   https://dmarcguide.globalcyberalliance.org/   et remplie les paramètre souhaiter le site donne l'enregistrement à mettre dans le fichier de zone.
  
 ![Capture d'écran 2025-04-13 144606](https://github.com/user-attachments/assets/12f61d43-a677-4067-9213-93feb53f01cc)
 
+![Capture d'écran 2025-04-17 154219](https://github.com/user-attachments/assets/55f21374-6a81-4a87-9f5d-ca4b0c766c40)
+
+Les résultats : 
+- DMARC Record Pusblished : si le Record est bien dans le fichier de zone dns.
+- DMARC Syntax Check : regarde si la syntaxe est ok
+- DMARC External Validation
+- DMARC Multiple Records
+- DMARC Policy Not Enabled
 
 ## 2.3. Filtrage du spam
 
