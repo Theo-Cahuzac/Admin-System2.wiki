@@ -225,9 +225,9 @@ Après avoir été sur le site :   https://dmarcguide.globalcyberalliance.org/  
 Les résultats : 
 - DMARC Record Pusblished : si le Record est bien dans le fichier de zone dns.
 - DMARC Syntax Check : regarde si la syntaxe est ok
-- DMARC External Validation
-- DMARC Multiple Records
-- DMARC Policy Not Enabled
+- DMARC External Validation : si les addresses de rapports sont valides et acceptent de recevoir les rapports.
+- DMARC Multiple Records : Ne renvoie que un seul enregistrement, c'est ce qu'il faut.
+- DMARC Policy Not Enabled : Une politique est bien en place : la quarantaine est bien enable. 
 
 ## 2.3. Filtrage du spam
 
