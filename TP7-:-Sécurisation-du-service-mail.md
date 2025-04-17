@@ -216,6 +216,10 @@ Test MXToolBox :
 
 - Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.  
 - Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
+Après avoir été sur le site      et remplie les paramètre souhaiter le site donne l'enregistrement à mettre dans le fichier de zone.
+ 
+![Capture d'écran 2025-04-13 144606](https://github.com/user-attachments/assets/12f61d43-a677-4067-9213-93feb53f01cc)
+
 
 ## 2.3. Filtrage du spam
 
