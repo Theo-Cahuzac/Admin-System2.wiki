@@ -28,27 +28,95 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 | **Immatériels**      | Réputation de l’entreprise         | Confiance clients en cas de fuite de données.    |  
 
 ---
-
 ## **3. Vulnérabilités et Menaces (Triade CIA)**
-### **Docker (VPS)**  
-- **Confidentialité** : Accès non autorisé au daemon Docker (mauvaise configuration).  
-- **Intégrité** : Containers compromis modifiant l’hôte (CVE-2024-XXXX).  
-- **Disponibilité** : Surconsommation de ressources (attaque DoC - Denial of Container).  
+## **VPS**  
+### **Confidentialité** : 
+**Vulnérabilités** : 
 
-### **Service DNS**  
-- **Confidentialité** : Fuite de zones DNS (transferts non sécurisés).  
-- **Intégrité** : Empoisonnement de cache DNS.  
-- **Disponibilité** : DDoS sur le port 53.  
+**Menaces** : 
 
-### **Service Web**  
-- **Confidentialité** : Injection SQL volant des données clients.  
-- **Intégrité** : Upload de fichiers malveillants (shell PHP).  
-- **Disponibilité** : Surge traffic saturant Nginx.  
+### **Intégrité** :  
+**Vulnérabilités** : 
 
-### **Service Mail**  
-- **Confidentialité** : Interception d’emails non chiffrés.  
-- **Intégrité** : Spoofing d’adresses email (absence de SPF/DKIM).  
-- **Disponibilité** : Blacklisting SMTP par les FAI.  
+**Menaces** :
+
+### **Disponibilité** :   
+**Vulnérabilités** : 
+
+**Menaces** :
+
+## **Service DNS**  
+### **Confidentialité** : 
+**Vulnérabilités** : 
+
+**Menaces** : 
+
+### **Intégrité** :  
+**Vulnérabilités** : 
+
+**Menaces** :
+
+### **Disponibilité** :   
+**Vulnérabilités** : 
+
+**Menaces** :
+
+## **Service Web**  
+### **Confidentialité** : 
+**Vulnérabilités** : 
+
+**Menaces** : 
+
+### **Intégrité** :  
+**Vulnérabilités** : 
+
+**Menaces** :
+
+### **Disponibilité** :   
+**Vulnérabilités** : 
+
+**Menaces** : 
+
+## **Service Mail**  
+### **Confidentialité** : 
+
+
+**Vulnérabilités** : 
+- Transmission en clair, sans chiffrement (TLS).
+- 
+
+**Menaces** : 
+- Interception d’emails non chiffrés. 
+- Fuite de mails  
+- Usurpations d'identité
+
+### **Intégrité** : 
+
+**Vulnérabilités** : 
+- Accès root ou comptes à haut privilèges.
+- Mauvaise configurations de permissions sur les fichiers de configuration
+- absence de SPF/DKIM
+- pas de filtre anti-spam
+
+**Menaces** : 
+- Modification du contenu des mails (pas de DKIM/SPF)
+- phishing/usurpation d'identité (pas de SPF)
+- Spam
+
+### **Disponibilité** : 
+ 
+**Vulnérabilités** : 
+- Pas de système de backup 
+- Pas de monitoring de service
+- Pas de système de "nombre d'utilisateurs max par addresse ip" (DOS)
+- pas de gestion des ressources
+
+**Menaces** : 
+- DOS
+- Spam massif
+- Saturation de la mémoire
+- crash
+- Blacklisting SMTP par les FAI
 
 ---
 
