@@ -11,6 +11,11 @@ Résultat obtenu: Les requêtes https renvoient des réponses brutes et ne sont 
 ## Étapes de Reproduction
 
 Accéder à https://www.l2-9.ephec-ti.be/products.php
+=> Vu que le problème est reglé, voici un screenshot qui simule çe à quoi ça ressemblais : 
+
+---
+![Capture d'écran 2025-04-18 112557](https://github.com/user-attachments/assets/fbfa4aba-3a26-48f9-bdfe-2dd06db14355)
+--- 
 
 Observer l'affichage du code PHP au lieu du contenu généré.
 
