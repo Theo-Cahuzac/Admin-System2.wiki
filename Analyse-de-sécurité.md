@@ -204,8 +204,8 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 ## **4. Analyse des Risques**  
 | #  | Menace                          | Probabilité | Impact | Risque | Contre-Mesures Prioritaires      |  
 |----|----------------------------------|-------------|--------|--------|-----------------------------------|  
-| 1  | Exploitation du daemon Docker   | Élevée      | Fort   | Élevé  | Restreindre l’accès TCP avec TLS. |  
-| 2  | DDoS sur DNS                    | Moyenne     | Fort   | Élevé  | Limitation du débit via iptables.    |  
+| 1  | Exploitation du VPS   | Élevée      | Fort   | Élevé  | Restreindre l’accès TCP avec TLS. |  
+| 2  | DDoS sur le VPS                    | Moyenne     | Fort   | Élevé  | Limitation du débit via iptables.    |  
 | 3  |  Exposition aux données(Web)             | Élevée      | Fort   | Élevé  |  Utiliser HTTPS      |  
 | 4  |  Injection Sql (Web)             | Moyenne     | Minime| Élevé  |  Utiliser un utilisateur avec des permissions minimales |  
 | 5  |  XSS(Web)             | Moyenne +     | Fort   | Élevé  |  Sécuriser notre code php et notre base de données |  
