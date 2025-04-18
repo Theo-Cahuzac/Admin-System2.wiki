@@ -194,11 +194,32 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 
 Voici une série d'étapes que nous envisageons, classées selon les services que nous avons utilisés. 
 
-### **Docker**  
-- Utiliser `docker-compose` avec réseaux isolés.  
+### **VPS**  
+Tout ce qui à été mis en place dans le TP04 : 
+- Modification du port de connection ssh (différent du port par défaut).
+- Utilisation de ssh pour se connecté.
+- Désactiver le rootlogin et le passwordlogin
+- Mise en place du firewall iptable (qui n'autorise que certain ports)
+- Utilisation de fail2ban.
+- Création de compte a moindre privilèges
+- Mot de passe ou désactiver les comptes a haut privilèges
+- Mettre à jours régulièrement le système
+- Mettre en place des logs pour garder une trace d'action sensible
+- Mise en place de backup
+- Eviter les SPOF (on utilisera dockerSwarm pour les futur services)
+- Système de monitoring 
 
 ### **DNS**  
-- Activer DNSSEC et limiter les transferts de zone.  
+- Activer DNSSEC et limiter les transferts de zone. 
+- Utiliser DNS over TLS ou DNS over HTTPS
+- Désactiver la récursivité
+- restreindre l'accès au port 53 avec le firewall
+- Restreindre les permissions d'écriture sur les fichiers de configuration (l2-9.zone et named.conf)
+- utiliser un serveur DNS secondaire pour éviter le SPOF
+- implémenter une limite de requête par ip
+- mettre en place du monitoring
+- Mettre en place la validation strictes des réponses DNS
+- Mise à jour régulière de bind 
 
 ### **Web**  
 - HTTPS via Let’s Encrypt, validation des inputs.  
@@ -206,7 +227,16 @@ Voici une série d'étapes que nous envisageons, classées selon les services qu
 - Configuration d'un utilisateur avec les permissions minimales pour notre base de données afin d'empêcher les modifications ou les accès non autorisés.
 
 ### **Mail**  
-- Configurer SpamAssassin + ClamAV.  
+- Configurer SpamAssassin pour les spams
+- Utilisation de TLS (implicite)  
+- Limitation des tentatives de login (fail2ban)
+- Configuration de SPF, DKIM et DMARC
+- Création d'un compte a moindre privilège
+- Activation les logs
+- Faire des backup régulier
+- Faire les mises à jours régulièrement
+- Limitation du nombre de login par ip
+- Limiter le nombre d'email envoyé par heure
 
 ---
 
