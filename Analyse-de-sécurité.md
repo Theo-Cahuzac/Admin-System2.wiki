@@ -56,8 +56,8 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 | #  | Menace                          | Probabilité | Impact | Risque | Contre-Mesures Prioritaires      |  
 |----|----------------------------------|-------------|--------|--------|-----------------------------------|  
 | 1  | Exploitation du daemon Docker   | Élevée      | Fort   | Élevé  | Restreindre l’accès TCP avec TLS. |  
-| 2  | DDoS sur DNS                    | Moyenne     | Fort   | Élevé  | Rate limiting via iptables.       |  
-| 3  | Injection SQL (Web)             | Élevée      | Fort   | Élevé  | Sanitization + WAF (ModSecurity).|  
+| 2  | DDoS sur DNS                    | Moyenne     | Fort   | Élevé  | Limitation du débit via iptables.    |  
+| 3  |  Exposition aux données(Web)             | Élevée      | Fort   | Élevé  |  Utiliser HTTPS      |  
 | 4  | Spoofing d’emails               | Moyenne     | Moyen  | Moyen  | Mise en place de SPF/DKIM/DMARC. |  
 
 ---
