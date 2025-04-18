@@ -124,10 +124,14 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 
 **Vulnérabilités** : 
 - Transmission en clair, sans chiffrement (TLS).
-- 
+- Authentification sans chiffrement
+- Mails stockés en clair
+- accès aux boites sans vrai protection
+- Absence de chiffrement des logs
 
 **Menaces** : 
 - Interception d’emails non chiffrés. 
+- Interception d'identifiants non chiffrés.
 - Fuite de mails  
 - Usurpations d'identité
 
