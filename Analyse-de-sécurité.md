@@ -185,6 +185,7 @@ Broken Authentication – Weak login systems allowing brute force or session hij
 * Notre code ne gère pas du tout l'authentification, il n'y a donc pas de risque.
 
 Sensitive Data Exposure – Poor encryption leading to leaked passwords or personal data.
-Ce risque est bon car il s'agit d'une menace très réelle. Heureusement, nous utilisons https pour nous en protéger.
 
-* Nous avons fait de même pour chaque risque donné, mais par souci de concision, nous n'énumérerons pas toutes les analyses dans l'annexe.
+* Ce risque est bon car il s'agit d'une menace très réelle. Heureusement, nous utilisons https pour nous en protéger.
+
+Nous avons fait de même pour chaque risque donné, mais par souci de concision, nous n'énumérerons pas toutes les analyses dans l'annexe.
