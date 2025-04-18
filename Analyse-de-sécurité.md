@@ -73,22 +73,25 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 **Vulnérabilités** : 
 - Requêtes non chiffrées
 - Récursivité activé
-
+- Absence de DNS over TLS
+- Logs DNS pas protégés
 
 **Menaces** : 
 - Interception du trafic DNS
 - DNS tunneling
+-profilage basé sur l'analyse des requêtes DNS
 
 ### **Intégrité** :  
 **Vulnérabilités** : 
-- droits système mal configuré
+- droits système mal configuré (fichier ou processus DNS accessible par n'importe qui)
 - Absence de DNSSEC
 - Cache DNS non protégé
-
+- Mise à jour dynamique DNS pas restreinte
 **Menaces** :
 - cache poisoning
 - Attaque man-in-the-middle
 - DNS Spoofing
+- Modification non autorisé des fichiers de config
 
 ### **Disponibilité** :   
 **Vulnérabilités** : 
