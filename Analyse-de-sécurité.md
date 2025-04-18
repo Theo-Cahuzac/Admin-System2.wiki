@@ -52,7 +52,7 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 
 ---
 
-## **4. Analyse des Risques **  
+## **4. Analyse des Risques**  
 | #  | Menace                          | Probabilité | Impact | Risque | Contre-Mesures Prioritaires      |  
 |----|----------------------------------|-------------|--------|--------|-----------------------------------|  
 | 1  | Exploitation du daemon Docker   | Élevée      | Fort   | Élevé  | Restreindre l’accès TCP avec TLS. |  
@@ -91,3 +91,6 @@ Voici une série d'étapes que nous envisageons, classées selon les services qu
 - **Réaction** : Playbook d’incident (isolement du conteneur compromis).  
 
 ---
+
+## **7. Annexe I.A.** 
+Nous avons demandé à l'ia de nous donner quelques exemples de risques auxquels un site pourrait être confronté et nous avons comparé ces risques aux vulnérabilités et vulnérabilités potentielles de notre site ainsi qu'à la protection offerte par notre configuration de sécurité actuelle.
