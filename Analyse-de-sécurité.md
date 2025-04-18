@@ -102,21 +102,35 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 - Flood de requêtes récursives (amplification)
 - crash
 
-## **Service Web**  
-### **Confidentialité** : 
-**Vulnérabilités** : 
+# Service Web - Analyse des Risques
 
-**Menaces** : 
+## Confidentialité
+**Vulnérabilités**:
+- Identifiants de base de données potentiellement exposés
+- Pas de chiffrement des communications avec la base
+- Pas de contrôle d'accès
 
-### **Intégrité** :  
-**Vulnérabilités** : 
+**Menaces**:
+- Vol de données sensibles
+- Accès non autorisé aux informations
 
-**Menaces** :
+## Intégrité
+**Vulnérabilités**:
+- Données affichées sans protection
+- Pas de validation des entrées (si modifications ajoutées)
 
-### **Disponibilité** :   
-**Vulnérabilités** : 
+**Menaces**:
+- Modification malveillante du contenu
+- Corruption des données
 
-**Menaces** : 
+## Disponibilité
+**Vulnérabilités**:
+- Pas de protection contre les surcharges
+- Dépendance à un seul serveur
+
+**Menaces**:
+- Site inaccessible en cas d'attaque
+- Pertes de données possibles
 
 ## **Service Mail**  
 ### **Confidentialité** : 
