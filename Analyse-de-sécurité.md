@@ -58,7 +58,7 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 | 1  | Exploitation du daemon Docker   | Élevée      | Fort   | Élevé  | Restreindre l’accès TCP avec TLS. |  
 | 2  | DDoS sur DNS                    | Moyenne     | Fort   | Élevé  | Limitation du débit via iptables.    |  
 | 3  |  Exposition aux données(Web)             | Élevée      | Fort   | Élevé  |  Utiliser HTTPS      |  
-| 4  |  Injection Sql (Web)             | Moyenne     | Fort   | Élevé  |  Utiliser un utilisateur avec des permissions minimales |  
+| 4  |  Injection Sql (Web)             | Moyenne     | Minime| Élevé  |  Utiliser un utilisateur avec des permissions minimales |  
 | 5  |  XSS(Web)             | Moyenne +     | Fort   | Élevé  |  Sécuriser notre code php et notre base de données |  
 | 6  | Spoofing d’emails               | Moyenne     | Moyen  | Moyen  | Mise en place de SPF/DKIM/DMARC. |  
 
@@ -100,14 +100,17 @@ Nous avons demandé à l'ia de nous donner quelques exemples de risques auxquels
 ![Deepseek](https://github.com/user-attachments/assets/9f9d998f-b689-4977-b683-12bcec6cc4b0)
 
 * SQL Injection (SQLi) – Attackers inject malicious SQL queries to manipulate the database.
-Notre site n'utilise pas la base de données pour stocker des informations créées par l'utilisateur, nous ne faisons que récupérer des informations prédéfinies, ce risque ne s'applique donc pas à notre site.
+
+Notre site n'utilise pas la base de données pour stocker des informations créées par l'utilisateur, nous ne faisons que récupérer des informations prédéfinies.
 On utilise aussi un utilisateur a permission minimales pour empecher ceci.
 
 * Cross-Site Scripting (XSS) – Malicious scripts are injected into web pages viewed by users.
+
 Cela peut s'appliquer à notre code php si un pirate obtient un accès non autorisé à notre base de données. Ce risque est plus fort si l'injection sql est possible.
 
 * Cross-Site Request Forgery (CSRF) – Unauthorized commands are sent from a trusted user.
-T
+
+Comme pour l'injection sql, notre site n'utilise pas la base de données pour stocker des informations créées par l'utilisateur, nous ne sommes donc pas vulnérables.
 
 * Broken Authentication – Weak login systems allowing brute force or session hijacking.
 
