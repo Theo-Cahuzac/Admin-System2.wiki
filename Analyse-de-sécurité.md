@@ -102,35 +102,55 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 - Flood de requêtes récursives (amplification)
 - crash
 
-# Service Web - Analyse des Risques
-
-## Confidentialité
+## Service Web
+### Confidentialité
 **Vulnérabilités**:
-- Identifiants de base de données potentiellement exposés
-- Pas de chiffrement des communications avec la base
-- Pas de contrôle d'accès
+- Affichage d'erreurs système contenant des informations techniques
+- Exposition des variables d'environnement de la base de données
+- Communications HTTP non chiffrées
 
 **Menaces**:
-- Vol de données sensibles
-- Accès non autorisé aux informations
+- Fuite d'informations sensibles (identifiants DB, infrastructure)
+- Interception des données en transit
+- Accès non autorisé à la base de données
 
-## Intégrité
+**Atténuations**:
+- Isolation réseau via Docker (réseau `dbphp_net` dédié)
+- Utilisation de variables d'environnement pour les identifiants
+- Utilisateur DB avec permissions minimales (SELECT uniquement)
+- Redirection de http vers https
+
+### Intégrité
 **Vulnérabilités**:
-- Données affichées sans protection
-- Pas de validation des entrées (si modifications ajoutées)
+- XSS Stocké via absence d'échappement HTML (`printf($row[1])`)
+- Affichage direct des données sans validation
 
 **Menaces**:
-- Modification malveillante du contenu
-- Corruption des données
+- Injection de code malveillant via le catalogue produits
+- Exécution d'actions non autorisées via requêtes forgées
+- Modification/corruption des fichiers applicatifs
 
-## Disponibilité
+**Atténuations**:
+- Aucun formulaire de modification (réduction des vecteurs)
+- Base de données en lecture seule pour l'application
+- Conteneurisation limitant l'accès physique aux fichiers
+
+### Disponibilité
 **Vulnérabilités**:
-- Pas de protection contre les surcharges
-- Dépendance à un seul serveur
+- Architecture monolithique (point unique de défaillance)
+- Absence de limitation de débit (rate limiting)
+- Gestion manuelle des certificats SSL
+- Dépendance à un seul serveur de base de données
 
 **Menaces**:
-- Site inaccessible en cas d'attaque
-- Pertes de données possibles
+- Indisponibilité par attaque DDoS
+- Expiration des certificats SSL
+- Panne du service en cas de défaillance DB
+
+**Atténuations**:
+- Persistance des données via volumes Docker
+- Isolation des processus via conteneurisation
+- Supervision manuelle des certificats
 
 ## **Service Mail**  
 ### **Confidentialité** : 
