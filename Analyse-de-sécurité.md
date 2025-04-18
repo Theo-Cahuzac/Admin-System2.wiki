@@ -167,24 +167,24 @@ Nous avons demandé à l'ia de nous donner quelques exemples de risques auxquels
 
 ![Deepseek](https://github.com/user-attachments/assets/9f9d998f-b689-4977-b683-12bcec6cc4b0)
 
-* SQL Injection (SQLi) – Attackers inject malicious SQL queries to manipulate the database.
+SQL Injection (SQLi) – Attackers inject malicious SQL queries to manipulate the database.
 
-Notre site n'utilise pas la base de données pour stocker des informations créées par l'utilisateur, nous ne faisons que récupérer des informations prédéfinies.
+* Notre site n'utilise pas la base de données pour stocker des informations créées par l'utilisateur, nous ne faisons que récupérer des informations prédéfinies.
 On utilise aussi un utilisateur a permission minimales pour empecher ceci.
 
-* Cross-Site Scripting (XSS) – Malicious scripts are injected into web pages viewed by users.
+Cross-Site Scripting (XSS) – Malicious scripts are injected into web pages viewed by users.
 
-Cela peut s'appliquer à notre code php si un pirate obtient un accès non autorisé à notre base de données. Ce risque est plus fort si l'injection sql est possible.
+* Cela peut s'appliquer à notre code php si un pirate obtient un accès non autorisé à notre base de données. Ce risque est plus fort si l'injection sql est possible.
 
-* Cross-Site Request Forgery (CSRF) – Unauthorized commands are sent from a trusted user.
+Cross-Site Request Forgery (CSRF) – Unauthorized commands are sent from a trusted user.
 
-Comme pour l'injection sql, notre site n'utilise pas la base de données pour stocker des informations créées par l'utilisateur, nous ne sommes donc pas vulnérables.
+* Comme pour l'injection sql, notre site n'utilise pas la base de données pour stocker des informations créées par l'utilisateur, nous ne sommes donc pas vulnérables.
 
-* Broken Authentication – Weak login systems allowing brute force or session hijacking.
+Broken Authentication – Weak login systems allowing brute force or session hijacking.
 
-Notre code ne gère pas du tout l'authentification, il n'y a donc pas de risque.
+* Notre code ne gère pas du tout l'authentification, il n'y a donc pas de risque.
 
-* Sensitive Data Exposure – Poor encryption leading to leaked passwords or personal data.
+Sensitive Data Exposure – Poor encryption leading to leaked passwords or personal data.
 Ce risque est bon car il s'agit d'une menace très réelle. Heureusement, nous utilisons https pour nous en protéger.
 
-Nous avons fait de même pour chaque risque donné, mais par souci de concision, nous n'énumérerons pas toutes les analyses dans l'annexe.
+* Nous avons fait de même pour chaque risque donné, mais par souci de concision, nous n'énumérerons pas toutes les analyses dans l'annexe.
