@@ -235,5 +235,20 @@ Les résultats :
 - Validez son fonctionnement via la réception d'un email valide
 - Validez son fonctionnement via la réception d'un email suspect
 
+
+Normalement on met toutes les variables comme ci-dessous : 
+![Capture d'écran 2025-04-18 091010](https://github.com/user-attachments/assets/3fb66e1a-c7c5-45ed-98fd-9d0da15393dd)
+
+---
+
+Problème, lorsqu'on envoie depuis une addresse mail outlook, ca le refuse catégoriquement. Mais depuis une addresse google, ca passe comme une lettre à la poste.
+---
+
+![Capture d'écran 2025-04-18 091316](https://github.com/user-attachments/assets/6e2d96b0-a3b3-4e21-91b1-68ca04242204)
+![Capture d'écran 2025-04-18 091411](https://github.com/user-attachments/assets/617157b9-f574-428b-82c5-75c8f4bff5a2)
+
+---
+
+
 # 3. Serveur mail secondaire (bonus)
 Si vous avez mis en place un serveur mail secondaire, documentez la configuration choisie.  
