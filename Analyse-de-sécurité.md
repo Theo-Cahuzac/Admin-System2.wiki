@@ -1,0 +1,89 @@
+# Analyse de Sécurité des Services Docker, DNS, Web et Mail
+
+---
+
+## **Introduction**
+Cette analyse de sécurité vise à évaluer les risques associés aux services déployés (Docker, DNS, Web, Mail) lors des TP3 à TP7, et à proposer des contre-mesures adaptées. Elle suit la méthodologie du cours, intégrant l’identification des biens, l’évaluation des risques, et la planification de la gestion des incidents.
+
+---
+
+## **1. Schéma Réseau**
+![Schéma Réseau](lien_vers_image_sur_Github)  
+*Description* :  
+- **Hôte Docker (VPS)** : Adresse IP publique `X.X.X.X`, OS Ubuntu 22.04.  
+  - **Conteneurs** :  
+    - **DNS (Bind9)** : IP `172.17.0.2`, port 53 (TCP/UDP).  
+    - **Web (Nginx)** : IP `172.17.0.3`, ports 80/443.  
+    - **Mail (Postfix/Dovecot)** : IP `172.17.0.4`, ports 25 (SMTP), 587 (Submission), 993 (IMAPS).  
+- **Réseau** : Bridge Docker (`172.17.0.0/24`), accès public via VPS.  
+
+---
+
+## **2. Identification des Biens à Protéger**
+| **Catégorie**       | **Biens**                          | **Description**                                  |  
+|----------------------|-------------------------------------|--------------------------------------------------|  
+| **Physiques**        | Serveur VPS                        | Héberge les conteneurs Docker.                   |  
+| **Logiques**         | Données utilisateurs (Web/Mail)    | Bases de données, emails, fichiers.              |  
+| **Services**         | DNS, Web, Mail                     | Disponibilité des services critiques.            |  
+| **Immatériels**      | Réputation de l’entreprise         | Confiance clients en cas de fuite de données.    |  
+
+---
+
+## **3. Vulnérabilités et Menaces (Triade CIA)**
+### **Docker (VPS)**  
+- **Confidentialité** : Accès non autorisé au daemon Docker (mauvaise configuration).  
+- **Intégrité** : Containers compromis modifiant l’hôte (CVE-2024-XXXX).  
+- **Disponibilité** : Surconsommation de ressources (attaque DoC - Denial of Container).  
+
+### **Service DNS**  
+- **Confidentialité** : Fuite de zones DNS (transferts non sécurisés).  
+- **Intégrité** : Empoisonnement de cache DNS.  
+- **Disponibilité** : DDoS sur le port 53.  
+
+### **Service Web**  
+- **Confidentialité** : Injection SQL volant des données clients.  
+- **Intégrité** : Upload de fichiers malveillants (shell PHP).  
+- **Disponibilité** : Surge traffic saturant Nginx.  
+
+### **Service Mail**  
+- **Confidentialité** : Interception d’emails non chiffrés.  
+- **Intégrité** : Spoofing d’adresses email (absence de SPF/DKIM).  
+- **Disponibilité** : Blacklisting SMTP par les FAI.  
+
+---
+
+## **4. Analyse des Risques (Exemple)**  
+| #  | Menace                          | Probabilité | Impact | Risque | Contre-Mesures Prioritaires      |  
+|----|----------------------------------|-------------|--------|--------|-----------------------------------|  
+| 1  | Exploitation du daemon Docker   | Élevée      | Fort   | Élevé  | Restreindre l’accès TCP avec TLS. |  
+| 2  | DDoS sur DNS                    | Moyenne     | Fort   | Élevé  | Rate limiting via iptables.       |  
+| 3  | Injection SQL (Web)             | Élevée      | Fort   | Élevé  | Sanitization + WAF (ModSecurity).|  
+| 4  | Spoofing d’emails               | Moyenne     | Moyen  | Moyen  | Mise en place de SPF/DKIM/DMARC. |  
+
+---
+
+## **5. Contre-Mesures**  
+### **Docker**  
+- Utiliser `docker-compose` avec réseaux isolés.  
+- Mettre à jour Docker Engine régulièrement.  
+
+### **DNS**  
+- Activer DNSSEC et limiter les transferts de zone.  
+
+### **Web**  
+- HTTPS via Let’s Encrypt, validation des inputs.  
+
+### **Mail**  
+- Configurer SpamAssassin + ClamAV.  
+
+---
+
+## **6. Risques Résiduels et Gestion des Incidents**  
+- **Risques Résiduels** : Zero-days sur Nginx/Postfix.  
+- **Plan de Reprise (RTO/RPO)** :  
+  - **RTO** : 2h (redémarrage depuis backup).  
+  - **RPO** : 24h (sauvegardes quotidiennes chiffrées).  
+- **Détection** : Monitoring avec Prometheus/Grafana.  
+- **Réaction** : Playbook d’incident (isolement du conteneur compromis).  
+
+---
