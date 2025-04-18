@@ -63,15 +63,19 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 ---
 
 ## **5. Contre-Mesures**  
+
+Voici une série d'étapes que nous envisageons, classées selon les services que nous avons utilisés. 
+
 ### **Docker**  
 - Utiliser `docker-compose` avec réseaux isolés.  
-- Mettre à jour Docker Engine régulièrement.  
 
 ### **DNS**  
 - Activer DNSSEC et limiter les transferts de zone.  
 
 ### **Web**  
 - HTTPS via Let’s Encrypt, validation des inputs.  
+- Utiliser des versions fixes des services dans notre configuration de conteneur.
+- Configuration d'un utilisateur avec les permissions minimales pour notre base de données.
 
 ### **Mail**  
 - Configurer SpamAssassin + ClamAV.  
