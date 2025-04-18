@@ -58,7 +58,9 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 | 1  | Exploitation du daemon Docker   | Élevée      | Fort   | Élevé  | Restreindre l’accès TCP avec TLS. |  
 | 2  | DDoS sur DNS                    | Moyenne     | Fort   | Élevé  | Limitation du débit via iptables.    |  
 | 3  |  Exposition aux données(Web)             | Élevée      | Fort   | Élevé  |  Utiliser HTTPS      |  
-| 4  | Spoofing d’emails               | Moyenne     | Moyen  | Moyen  | Mise en place de SPF/DKIM/DMARC. |  
+| 4  |  Injection Sql (Web)             | Moyenne     | Fort   | Élevé  |  Utiliser un utilisateur avec des permissions minimales |  
+| 5  |  XSS(Web)             | Moyenne +     | Fort   | Élevé  |  Sécuriser notre code php et notre base de données |  
+| 6  | Spoofing d’emails               | Moyenne     | Moyen  | Moyen  | Mise en place de SPF/DKIM/DMARC. |  
 
 ---
 
@@ -94,3 +96,22 @@ Voici une série d'étapes que nous envisageons, classées selon les services qu
 
 ## **7. Annexe I.A.** 
 Nous avons demandé à l'ia de nous donner quelques exemples de risques auxquels un site pourrait être confronté et nous avons comparé ces risques aux vulnérabilités potentielles de notre site ainsi qu'à la protection offerte par notre configuration de sécurité actuelle.
+
+![Deepseek](https://github.com/user-attachments/assets/9f9d998f-b689-4977-b683-12bcec6cc4b0)
+
+* SQL Injection (SQLi) – Attackers inject malicious SQL queries to manipulate the database.
+Notre site n'utilise pas la base de données pour stocker des informations créées par l'utilisateur, nous ne faisons que récupérer des informations prédéfinies, ce risque ne s'applique donc pas à notre site.
+On utilise aussi un utilisateur a permission minimales pour empecher ceci.
+
+* Cross-Site Scripting (XSS) – Malicious scripts are injected into web pages viewed by users.
+Cela peut s'appliquer à notre code php si un pirate obtient un accès non autorisé à notre base de données. Ce risque est plus fort si l'injection sql est possible.
+
+* Cross-Site Request Forgery (CSRF) – Unauthorized commands are sent from a trusted user.
+T
+
+* Broken Authentication – Weak login systems allowing brute force or session hijacking.
+
+* Sensitive Data Exposure – Poor encryption leading to leaked passwords or personal data.
+Ce risque est bon car il s'agit d'une menace très réelle. Heureusement, nous utilisons https pour nous en protéger.
+
+Nous avons fait de même pour chaque risque donné, mais par souci de concision, nous n'énumérerons pas toutes les analyses dans l'annexe.
