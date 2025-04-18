@@ -52,7 +52,7 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 
 ---
 
-## **4. Analyse des Risques (Exemple)**  
+## **4. Analyse des Risques **  
 | #  | Menace                          | Probabilité | Impact | Risque | Contre-Mesures Prioritaires      |  
 |----|----------------------------------|-------------|--------|--------|-----------------------------------|  
 | 1  | Exploitation du daemon Docker   | Élevée      | Fort   | Élevé  | Restreindre l’accès TCP avec TLS. |  
