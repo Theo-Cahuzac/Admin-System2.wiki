@@ -75,7 +75,7 @@ Voici une série d'étapes que nous envisageons, classées selon les services qu
 ### **Web**  
 - HTTPS via Let’s Encrypt, validation des inputs.  
 - Utiliser des versions fixes des services dans notre configuration de conteneur.
-- Configuration d'un utilisateur avec les permissions minimales pour notre base de données.
+- Configuration d'un utilisateur avec les permissions minimales pour notre base de données afin d'empêcher les modifications ou les accès non autorisés.
 
 ### **Mail**  
 - Configurer SpamAssassin + ClamAV.  
