@@ -32,34 +32,75 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 ## **VPS**  
 ### **Confidentialité** : 
 **Vulnérabilités** : 
+- Login avec l'utilisateur root
+- login avec un mot de passe
+- utilisation du port 22 pour ssh
+- port inactif ouvert
+- pas de firewall (avec fail2ban)
 
 **Menaces** : 
+- connexion avec root
+- connexion par bruteforce ssh
+- cassage de mot de passe
+- vol de données
 
 ### **Intégrité** :  
 **Vulnérabilités** : 
+- Login avec l'utilisateur root ou tout autres comptes a haut privilèges
+- Absence de backup
+- Absence de logs 
+- système non mis à jour.
+- droits système mal configuré
 
 **Menaces** :
+- Modification non autorisé des fichiers de configuration
+- Manipulation des données/fichiers (supression, vol, etc)
 
 ### **Disponibilité** :   
 **Vulnérabilités** : 
+- Absence de sauvegardes régulières 
+- Pas de monitoring 
+- SPOF 
+- surconsomation des ressources (DOS, DDOS).
 
 **Menaces** :
+- Crash du système
+- Attaques DDOS/DOS
+- Supression des fichiers critiques
 
 ## **Service DNS**  
 ### **Confidentialité** : 
 **Vulnérabilités** : 
+- Requêtes non chiffrées
+- Récursivité activé
+
 
 **Menaces** : 
+- Interception du trafic DNS
+- DNS tunneling
 
 ### **Intégrité** :  
 **Vulnérabilités** : 
+- droits système mal configuré
+- Absence de DNSSEC
+- Cache DNS non protégé
 
 **Menaces** :
+- cache poisoning
+- Attaque man-in-the-middle
+- DNS Spoofing
 
 ### **Disponibilité** :   
 **Vulnérabilités** : 
+- pas de serveur secondaire
+- pas de monitoring
+- pas de limite de requêtes
+- sevice qui tourne avec droits root
 
 **Menaces** :
+- DDOS, DOS
+- Flood de requêtes récursives (amplification)
+- crash
 
 ## **Service Web**  
 ### **Confidentialité** : 
@@ -117,7 +158,6 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 - Saturation de la mémoire
 - crash
 - Blacklisting SMTP par les FAI
-
 ---
 
 ## **4. Analyse des Risques**  
