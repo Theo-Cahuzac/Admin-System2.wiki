@@ -182,6 +182,8 @@ Comme pour l'injection sql, notre site n'utilise pas la base de données pour st
 
 * Broken Authentication – Weak login systems allowing brute force or session hijacking.
 
+Notre code ne gère pas du tout l'authentification, il n'y a donc pas de risque.
+
 * Sensitive Data Exposure – Poor encryption leading to leaked passwords or personal data.
 Ce risque est bon car il s'agit d'une menace très réelle. Heureusement, nous utilisons https pour nous en protéger.
 
