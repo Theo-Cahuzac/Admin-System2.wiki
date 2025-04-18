@@ -8,7 +8,7 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 ---
 
 ## **1. Schéma Réseau**
-![Schéma Réseau](lien_vers_image_sur_Github)  
+![IMG_0056](https://github.com/user-attachments/assets/d9074c3d-d915-419a-a660-c8b23c5cc3ff)
 *Description* :  
 - **Hôte Docker (VPS)** : Adresse IP publique `X.X.X.X`, OS Ubuntu 22.04.  
   - **Conteneurs** :  
