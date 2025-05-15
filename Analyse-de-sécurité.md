@@ -8,14 +8,18 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 ---
 
 ## **1. Schéma Réseau**
-![IMG_0056](https://github.com/user-attachments/assets/d9074c3d-d915-419a-a660-c8b23c5cc3ff)
+![schéma-réseau](https://github.com/user-attachments/assets/7d70c855-2896-4f25-8a1a-9e9e030b65e9)
+
 *Description* :  
-- **Hôte Docker (VPS)** : Adresse IP publique `X.X.X.X`, OS Ubuntu 22.04.  
-  - **Conteneurs** :  
-    - **DNS (Bind9)** : IP `172.17.0.2`, port 53 (TCP/UDP).  
-    - **Web (Nginx)** : IP `172.17.0.3`, ports 80/443.  
-    - **Mail (Postfix/Dovecot)** : IP `172.17.0.4`, ports 25 (SMTP), 587 (Submission), 993 (IMAPS).  
-- **Réseau** : Bridge Docker (`172.17.0.0/24`), accès public via VPS.  
+Notre machine hôte qui est le VPS est à l'adresse ip publique 54.36.183.38.
+Dans notre vps nous avons plusieurs containeurs docker qui gère chacun un service. Pour améliorer la sécurité de nos services, nous avons décidé de séparé les différents containeurs en plusieurs sous-réseau. Bien sûr si un containeurs dépend d'un autre il sera dans le même réseau.
+Dans un premier temps, nous avons les containeurs DNS et MAIL qui sont dans le réseau "principal" : 172.20.0.0/16. 
+Dans le réseau  172.24.0.0/16 nous avons le containeurs web et le backend (php) pour gérer les site web. Nous pouvons remarquer que dans chacun de ces deux réseau, il y à une connectivité vers l'extérieur. Les ports 53 (DNS), 143, 465, 587, 993 (Mail) pour le réseau 172.20.0.0/16. Et les ports 442 et 80 pour le réseau 172.24.0.0/16. 
+A l'opposé de ça nous avons un réseau spécialement fait pour être isolé de l'extérieur, le réseau 172.22.0.0/16 qui contient la db et aussi le backend (php)
+
+Pour ce qui est des ports non mappé nous avons le 3306 de la db et le port 80 du backend (php).
+Pour ce qui est des ports fermé nous avons le 22 (ssh), 
+
 
 ---
 
