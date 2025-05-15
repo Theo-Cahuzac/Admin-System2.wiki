@@ -1,8 +1,5 @@
 # TP10 : High Scalability on Woodytoys
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
-
 # 1. Micro-services
 
 Expliquez comment vous avez divisé votre infrastructure en différents micro-services, en illustrant par un schéma.  
