@@ -54,8 +54,7 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 | 3  |  Exposition aux données(Web)             | Élevée      | Fort   | Élevé  |  Utiliser HTTPS      |  
 | 4  |  Injection Sql (Web)             | Moyenne     | Minime| Élevé  |  Utiliser un utilisateur avec des permissions minimales |  
 | 5  |  XSS(Web)             | Moyenne +     | Fort   | Élevé  |  Sécuriser notre code php et notre base de données |  
-| 6  | Spoofing d’emails               | Moyenne     | Moyen  | Moyen  | Mise en place de SPF/DKIM/DMARC. |  
-
+| 6  | Spoofing d’emails               | Moyenne     | Moyen  | Moyen  | Mise en place de SPF/DKIM/DMARC. |                                            | | 7  | Poisoning DNS                        | Moyenne     | Fort    | Élevé  | - Activation DNSSEC- Cache locking et validation stricte |                              | 8  | Interception DNS (MITM)              | Moyenne     | Fort    | Élevé  | - DNS over TLS/HTTPS |                                                                        | 9  | Crash de service (SPOF)              | Moyenne     | Fort    | Élevé  | - Réplication Docker Swarm- Serveur secondaire DNS |
 ---
 
 ## **5. Contre-Mesures**
