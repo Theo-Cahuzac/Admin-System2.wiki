@@ -24,6 +24,7 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 |----------------------|-------------------------------------|--------------------------------------------------|  
 | **Physiques**        | Serveur VPS                        | Héberge les conteneurs Docker.                   |  
 | **Logiques**         | Données utilisateurs (Web)    | Bases de données, fichiers.              |  
+| **Logiques**         | Données utilisateurs (mail)    | Les contenu des boites mails.              |  
 | **Services**         | DNS, Web, Mail                     | Disponibilité des services critiques.            |  
 | **Immatériels**      | Réputation de l’entreprise         | Confiance clients en cas de fuite de données.    |  
 
