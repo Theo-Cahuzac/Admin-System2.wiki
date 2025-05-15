@@ -58,55 +58,58 @@ Cette analyse de sécurité vise à évaluer les risques associés aux services 
 
 ---
 
-## **5. Contre-Mesures**  
+## **5. Contre-Mesures**
 
-Voici une série d'étapes que nous envisageons, classées selon les services que nous avons utilisés. 
+### **VPS**
+| N° | Contre-Mesure |
+|----|---------------|
+| 1  | Modification du port de connexion SSH (différent du port par défaut) |
+| 2  | Utilisation de SSH pour se connecter |
+| 3  | Désactivation du root login et password login |
+| 4  | Mise en place d'un firewall iptables (autorisation de ports spécifiques) |
+| 5  | Utilisation de fail2ban |
+| 6  | Création de comptes à faibles privilèges |
+| 7  | Sécurisation/désactivation des comptes à haut privilège |
+| 8  | Mises à jour système régulières |
+| 9  | Mise en place de logs pour le suivi des actions sensibles |
+| 10 | Implémentation de sauvegardes |
+| 11 | Éviter les SPOF (Docker Swarm pour les futurs services) |
+| 12 | Système de monitoring |
 
-### **VPS**  
-Tout ce qui à été mis en place dans le TP04 : 
-- Modification du port de connection ssh (différent du port par défaut).
-- Utilisation de ssh pour se connecté.
-- Désactiver le rootlogin et le passwordlogin
-- Mise en place du firewall iptable (qui n'autorise que certain ports)
-- Utilisation de fail2ban.
-- Création de compte a moindre privilèges
-- Mot de passe ou désactiver les comptes a haut privilèges
-- Mettre à jours régulièrement le système
-- Mettre en place des logs pour garder une trace d'action sensible
-- Mise en place de backup
-- Eviter les SPOF (on utilisera dockerSwarm pour les futur services)
-- Système de monitoring 
+### **DNS**
+| N° | Contre-Mesure |
+|----|---------------|
+| 1  | Activation de DNSSEC et limitation des transferts de zone |
+| 2  | Utilisation de DNS over TLS/HTTPS |
+| 3  | Désactivation de la récursivité |
+| 4  | Restriction d'accès au port 53 via firewall |
+| 5  | Restriction des permissions d'écriture sur les fichiers de configuration |
+| 6  | Déploiement d'un serveur DNS secondaire (anti-SPOF) |
+| 7  | Limitation du nombre de requêtes par IP |
+| 8  | Mise en place de monitoring |
+| 9  | Validation stricte des réponses DNS |
+| 10 | Mises à jour régulières de BIND |
 
-### **DNS**  
-- Activer DNSSEC et limiter les transferts de zone. 
-- Utiliser DNS over TLS ou DNS over HTTPS
-- Désactiver la récursivité
-- restreindre l'accès au port 53 avec le firewall
-- Restreindre les permissions d'écriture sur les fichiers de configuration (l2-9.zone et named.conf)
-- utiliser un serveur DNS secondaire pour éviter le SPOF
-- implémenter une limite de requête par ip
-- mettre en place du monitoring
-- Mettre en place la validation strictes des réponses DNS
-- Mise à jour régulière de bind 
+### **Web**
+| N° | Contre-Mesure |
+|----|---------------|
+| 1  | HTTPS via Let's Encrypt + validation des inputs |
+| 2  | Utilisation de versions fixes des services dans les conteneurs |
+| 3  | Configuration d'un utilisateur DB avec permissions minimales (lecture seule) |
 
-### **Web**  
-- HTTPS via Let’s Encrypt, validation des inputs.  
-- Utiliser des versions fixes des services dans notre configuration de conteneur.
-- Configuration d'un utilisateur avec les permissions minimales pour notre base de données afin d'empêcher les modifications ou les accès non autorisés.
-
-### **Mail**  
-- Configurer SpamAssassin pour les spams
-- Utilisation de TLS (implicite)  
-- Limitation des tentatives de login (fail2ban)
-- Configuration de SPF, DKIM et DMARC
-- Création d'un compte a moindre privilège
-- Activation les logs
-- Faire des backup régulier
-- Faire les mises à jours régulièrement
-- Limitation du nombre de login par ip
-- Limiter le nombre d'email envoyé par heure
-
----
+### **Mail**
+| N° | Contre-Mesure |
+|----|---------------|
+| 1  | Configuration de SpamAssassin (anti-spam) |
+| 2  | Utilisation de TLS (mode implicite) |
+| 3  | Limitation des tentatives de login avec fail2ban |
+| 4  | Configuration de SPF/DKIM/DMARC |
+| 5  | Création d'un compte à faibles privilèges |
+| 6  | Activation des logs |
+| 7  | Sauvegardes régulières |
+| 8  | Mises à jour régulières |
+| 9  | Limitation des logins par IP |
+| 10 | Quota d'envoi d'emails par heure |
 
 ## **6. Risques Résiduels et Gestion des Incidents**  
 - **Risques Résiduels** : Zero-days sur Nginx/Postfix.  
