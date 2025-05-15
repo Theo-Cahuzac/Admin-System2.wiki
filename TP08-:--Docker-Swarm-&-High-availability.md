@@ -49,7 +49,16 @@ _sudo iptables -A INPUT -p udp --dport 4789 -j ACCEPT_
 ## Réponses aux questions
 
 - Comment changer le type d'un node? 
-- Quelles commandes `docker node` sont disponibles, et lesquelles pourraient vous être utiles ? 
+
+=> docker node promote <node>
+
+- Quelles commandes `docker node` sont disponibles, et lesquelles pourraient vous être utiles ?
+
+=> docker node inspect <node> : utile pour voir les détails tel que le rôle, le statut, etc.
+
+=> docker node rm <node> : pour vérifier si après la suppression d'un node, le service est toujours actif.
+
+
 - Après avoir lancé pour la première fois votre service, sur quels nodes ce service est-il exécuté?  Comment avez-vous obtenu la réponse ?
 - Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ? 
 - Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
