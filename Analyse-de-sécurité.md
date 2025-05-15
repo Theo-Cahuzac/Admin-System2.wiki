@@ -24,13 +24,14 @@ Pour ce qui est des ports fermé nous avons le 22 (ssh),
 ---
 
 ## **2. Identification des Biens à Protéger**
-| **Catégorie**       | **Biens**                          | **Description**                                  |  
-|----------------------|-------------------------------------|--------------------------------------------------|  
-| **Physiques**        | Serveur VPS                        | Héberge les conteneurs Docker.                   |  
-| **Logiques**         | Données utilisateurs (Web)    | Bases de données, fichiers.              |  
-| **Logiques**         | Données utilisateurs (mail)    | Les contenu des boites mails.              |  
-| **Services**         | DNS, Web, Mail                     | Disponibilité des services critiques.            |  
-| **Immatériels**      | Réputation de l’entreprise         | Confiance clients en cas de fuite de données.    |  
+
+Tout d'abord, le bien physique à protégé est le serveur OVH qui héberge notre vps (et à la limite notre pc avec les clés ssh pour y accèder mais c'est pas le plus important).
+
+Ensuite, les biens numériques a protéger sont les données. Toutes les données des utilisateurs qui se trouvent dans la base de donnée, dans des fichiers, des logs. Ainsi que les contenus des boites mails, des fichiers et des logs de la partie mail. Ces données peuvent aller de mot de passe à des données personnelle comme l'adresse, les numéros de téléphone, etc.
+
+En plus des biens numériques, nous avons aussi les différents services comme le DNS qui si il est en panne empêche d'accèder au autres services, le site web, le service mail. Des biens qui si ils tombent en pannes handicape le business.
+
+Dernier bien à protéger est la réputation. La réputation d'une entreprise peut être très vite affecté par des pannes ou des mauvais service. La confiance du client est très importante.
 
 ---
 ## **3. Vulnérabilités et Menaces (Triade CIA)**
