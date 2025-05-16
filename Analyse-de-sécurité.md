@@ -80,7 +80,7 @@ La contre-mesure pour le crash de service est d’avoir une réplication avec Do
 Après avoir énuméré les risques, il est temps de trouver et d'appliquer des contre-mesures.
 Comme pour le point précédent, nous avons séparé chaque contre-mesure en quatre catégories, chaque catégorie étant la même que dans le point précédent.
 
-Pour le service web, les contre-mesures sont identiques à ce qui a été dit plus tôt, c'est-à-dire la mise en place de requêtes paramétrées pour les injections SQL, le nettoyage et la validation des entrées utilisateur pour le XSS, et l'utilisation de HTTPS avec Let's Encrypt au lieu d'HTTP. Nous avons aussi mis en place un utilisateur à moindres privilèges pour la lecture et la modification des données de la DB afin d'éviter les suppressions ou modifications sans autorisation.
+Pour le service web, l'utilisation de HTTPS avec Let's Encrypt au lieu d'HTTP. Nous avons aussi mis en place un utilisateur à moindres privilèges pour la lecture et la modification des données de la DB afin d'éviter les suppressions ou modifications sans autorisation.
 
 Pour le service DNS, nous avons activé DNSSEC et limité le transfert de zone. Bien sûr, nous avons mis en place DNS over TLS/HTTPS pour crypter les paquets DNS. En plus de tout cela, un DNS secondaire est mis en place pour éviter un SPOF.
 
@@ -92,8 +92,17 @@ En plus de toutes ces contre-mesures "spécifiques", nous avons aussi implément
 
 
 ### Validations:
+**DNSSEC**
 
+![image](https://github.com/user-attachments/assets/3c140b60-c2c8-4e28-a7d3-3e79edb28313)
 
+**HTTPS**
+
+![image](https://github.com/user-attachments/assets/ee522ac4-ab46-4ac3-8c24-34447576cf9f)
+
+**mail TLS**
+
+![image](https://github.com/user-attachments/assets/876d657e-b081-4013-8ae3-f70bb6ead936)
 
 **DKIM**
 
@@ -102,6 +111,11 @@ En plus de toutes ces contre-mesures "spécifiques", nous avons aussi implément
 **Anti-Spam**
 
 ![433122109-a917f322-47f8-481c-a3eb-28b2c1cf306d](https://github.com/user-attachments/assets/cee07fa4-d4d2-4fa9-a1c5-c69f124ea33a)
+
+**VPS**
+
+![image](https://github.com/user-attachments/assets/f6067961-fe4c-4e9a-9e9c-6f5fd4ecb3e6)
+
 
 
 Après réflexion, les photo vont prendre beaucoup trop de place dans la page et donc nous invitons le ou les professeurs à regarder nos wiki qui contiennent plein de photo de nos services sécurisé.
