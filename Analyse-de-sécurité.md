@@ -122,17 +122,20 @@ Après réflexion, les photo vont prendre beaucoup trop de place dans la page et
 
 ## **6. Risques Résiduels et Gestion des Incidents**  
 
-Even with all measures in place, there remains a residual risk of zero-day vulnerabilities affecting Nginx, mariadb and the rest of our services: until an official patch is released, an attacker could exploit a previously unknown flaw to bypass our protections and compromise the availability or integrity of our web and mail services. So we need to keep a constant eye on security bulletins.
+### **Risques Résiduels** : 
 
-- **Plan de Reprise (RTO/RPO)** : 
+Même avec toutes les mesures en place, il subsiste un risque résiduel de vulnérabilités de type « zero-day » affectant Nginx, mariadb et le reste de nos services : jusqu'à ce qu'un correctif officiel soit publié, un attaquant pourrait exploiter une faille précédemment inconnue pour contourner nos protections et compromettre la disponibilité ou l'intégrité de nos services web et de messagerie. Nous devons donc garder un œil constant sur les bulletins de sécurité.
+
+### **Plan de Reprise (RTO/RPO)** : 
  
-### **RTO** (2 h)
+#### **RTO** (2 h)
 
 Pour garantir un redémarrage en moins de deux heures, on a automatiser le déploiement via la commande docker compose up, ce qui permet de redémarrer rapidement tous les services. De plus, la priorisation des sauvegardes cryptées assure la confidentialité et l'intégrité des données critiques dès la première minute du redéploiement. Cependant, le temps de redémarrage du VPS peut varier en fonction du fournisseur (OVH).
 
-### **RPO** : (24h) 
+#### **RPO** : (24h) 
 
 Pour garantir un RPO de 24 heures, nous effectuerons des sauvegardes cryptées de la base de données, stockées de manière redondante. Les sauvegardes de la base de données mariadb sont déjà stockées pendant 30 jours. Nous mettrons en place un service de monitoring pour savoir si nous avons été attaqués. En cas d'attaque, nous analyserons les logs afin d'identifier la source et la méthode de celle-ci. Une fois l'attaque analysée, nous adapterons le système pour nous défendre contre celle-ci, puis nous redémarrerons les services conformément au plan RTO.
+
 ---
 
 ## **7. Annexe I.A.** 
