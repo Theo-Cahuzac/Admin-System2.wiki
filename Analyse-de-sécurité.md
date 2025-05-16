@@ -60,7 +60,8 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
 | 4  |  Injection Sql (Web)             | Moyenne     | Minime| Élevé  |  Utiliser un utilisateur avec des permissions minimales |  
 | 5  |  XSS(Web)             | Moyenne +     | Fort   | Élevé  |  Sécuriser notre code php et notre base de données |  
 | 6  | Spoofing d’emails               | Moyenne     | Moyen  | Moyen  | Mise en place de SPF/DKIM/DMARC. |              
-| 7  | Poisoning DNS                        | Moyenne     | Fort    | Élevé  | - Activation DNSSEC- Cache locking et validation stricte |                       | 8  | Interception DNS (MITM)              | Moyenne     | Fort    | Élevé  | - DNS over TLS/HTTPS |
+| 7  | Poisoning DNS                        | Moyenne     | Fort    | Élevé  | - Activation DNSSEC- Cache locking et validation stricte |               
+| 8  | Interception DNS (MITM)              | Moyenne     | Fort    | Élevé  | - DNS over TLS/HTTPS |
 | 9  | Crash de service (SPOF)              | Moyenne     | Fort    | Élevé  | - Réplication Docker Swarm- Serveur secondaire DNS |
 ---
 
@@ -89,8 +90,8 @@ Non implementé
 
 ### **DNS**
 | N° | Contre-Mesure | N du risque assosié |
-|----|---------------|---------------------| |
-| 1  | Activation de DNSSEC et limitation des transferts de zone | |
+|----|---------------|---------------------| 
+| 1  | Activation de DNSSEC et limitation des transferts de zone | 7, |
 | 2  | Utilisation de DNS over TLS/HTTPS | |
 | 3  | Désactivation de la récursivité | |
 | 4  | Restriction d'accès au port 53 via firewall | |
