@@ -46,7 +46,7 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
 | **Web**   | **Confidentialité** | - Erreurs système exposées<br>- Variables DB exposées<br>- HTTP non chiffré | - Fuite infos sensibles<br>- Interception données<br>- Accès DB non autorisé | - Isolation Docker<br>- Variables d'environnement<br>- Permissions minimales DB<br>- HTTPS forcé |
 |           | **Intégrité**       | - XSS Stocké (printf non échappé)<br>- Pas de validation données | - Injection code<br>- Actions non autorisées<br>- Corruption fichiers | - Pas de formulaires modifiables<br>- DB en lecture seule<br>- Conteneurisation |
 |           | **Disponibilité**    | - Architecture monolithique<br>- Pas de rate limiting<br>- Certificats manuels<br>- Dépendance DB unique | - DDoS<br>- Expiration certificats<br>- Panne DB | - Volumes Docker<br>- Isolation processus<br>- Supervision manuelle |
-| **Mail**  | **Confidentialité** | - Pas de TLS<br>- Authentification en clair<br>- Mails stockés en clair<br>- Logs non chiffrés | - Interception emails/identifiants<br>- Fuite mails<br>- Usurpation | - |
+| **Mail**  | **Confidentialité** | - Message en claire <br>- Authentification en clair<br>- Mails stockés en clair<br>- Logs non chiffrés | - Interception emails/identifiants<br>- Fuite mails<br>- Usurpation | Chiffrement |
 |           | **Intégrité**       | - Accès root<br>- Permissions mal configurées<br>- Pas de SPF/DKIM<br>- Pas de anti-spam | - Modification mails<br>- Phishing<br>- Spam | - |
 |           | **Disponibilité**    | - Pas de backup<br>- Pas de monitoring<br>- Pas de limite utilisateurs/IP<br>- Gestion ressources absente | - DoS<br>- Spam massif<br>- Saturation mémoire<br>- Blacklisting | - |
 ---
@@ -97,9 +97,9 @@ Pour lutter contre ces risques, nous utilisons les contre-mesures suivantes.
 ### **Web**
 | N° | Contre-Mesure | N du risque assosié |
 |----|---------------|---------------------|
-| 1  | HTTPS via Let's Encrypt + validation des inputs | 3, 4, 5|
-| 2  | Utilisation de versions fixes des services dans les conteneurs | 3, 5|
-| 3  | Configuration d'un utilisateur DB avec permissions minimales (lecture seule) | 4 |
+| 1  | HTTPS via Let's Encrypt + validation des inputs | 3, 5, 6|
+| 2  | Utilisation de versions fixes des services dans les conteneurs | 3, 6|
+| 3  | Configuration d'un utilisateur DB avec permissions minimales (lecture seule) | 5 |
 
 ### **Mail**
 | N° | Contre-Mesure | N du risque assosié |
@@ -110,7 +110,7 @@ Pour lutter contre ces risques, nous utilisons les contre-mesures suivantes.
 | 4  | Configuration de SPF/DKIM/DMARC | 6 |
 | 5  | Création d'un compte à faibles privilèges | (ajouté analyse de risque) |
 | 6  | Activation des logs | 6 |
-| 7  | Sauvegardes régulières | (ajouté analyse de risque) |
+| 7  | Sauvegardes régulières | 10 |
 
 ## **6. Risques Résiduels et Gestion des Incidents**  
 - **Risques Résiduels** : Zero-days sur Nginx/Postfix.  
