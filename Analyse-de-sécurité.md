@@ -74,16 +74,15 @@ Pour lutter contre ces risques, nous utilisons les contre-mesures suivantes.
 | N° | Contre-Mesure | N du risque assosié |
 |----|---------------|---------------------|
 | 1  | Modification du port de connexion SSH (différent du port par défaut) | 1 |
-| 2  | Utilisation de SSH pour se connecter | 1 |
-| 3  | Désactivation du root login et password login | 1 |
-| 4  | Mise en place d'un firewall iptables (autorisation de ports spécifiques) | 1, 2 |
-| 5  | Utilisation de fail2ban | 1 |
-| 6  | Création de comptes à faibles privilèges | 1 |
-| 7  | Sécurisation/désactivation des comptes à haut privilège | 1 |
-| 8  | Mises à jour système régulières | 1 |
-| 9  | Mise en place de logs pour le suivi des actions sensibles | 1 |
-| 10 | Implémentation de sauvegardes | 9 |
-| 11 | Éviter les SPOF (Docker Swarm pour les futurs services) | 2, 10 |
+| 2  | Désactivation du root login et password login | 1 |
+| 3  | Mise en place d'un firewall iptables (autorisation de ports spécifiques) | 1, 2 |
+| 4  | Utilisation de fail2ban | 1 |
+| 5  | Création de comptes à faibles privilèges | 1 |
+| 6  | Sécurisation/désactivation des comptes à haut privilège | 1 |
+| 7  | Mises à jour système régulières | 1 |
+| 8  | Mise en place de logs pour le suivi des actions sensibles | 1 |
+| 9 | Implémentation de sauvegardes | 9 |
+| 10 | Éviter les SPOF (Docker Swarm pour les futurs services) | 2, 10 |
 
 
 ### **DNS**
