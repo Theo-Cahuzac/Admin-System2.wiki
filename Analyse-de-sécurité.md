@@ -114,9 +114,10 @@ Pour lutter contre ces risques, nous utilisons les contre-mesures suivantes.
 ## **6. Risques Résiduels et Gestion des Incidents**  
 - **Risques Résiduels** : Zero-days sur Nginx/Postfix.  
 - **Plan de Reprise (RTO/RPO)** :  
-  - **RTO** : 2h (redémarrage depuis backup). 
-      On a simplement fait un docker compose qui sait les builds assez rapidement et automatiquement avec la commande `docker compose up`. Cette comande prendera les donnés qui sont sauvegarder. La majorité du temps sera consacrée a redemarer le VPS, a verifier les logs pour voir pourquoi il a crash.
-  - **RPO** : 24h (sauvegardes quotidiennes chiffrées).  
+### **RTO** (2 h)
+Pour garantir un redémarrage en moins de deux heures, on a automatiser le déploiement via la commande docker compose up, ce qui permet de redémarrer rapidement tous les services. De plus, la priorisation des sauvegardes cryptées assure la confidentialité et l'intégrité des données critiques dès la première minute du redéploiement. Cependant, le temps de redémarrage du VPS peut varier en fonction du fournisseur (OVH).   - **RPO** : 24h (sauvegardes quotidiennes chiffrées).  
+### **RPO** : (24h) 
+- (sauvegardes quotidiennes chiffrées).
 - **Détection** : Monitoring avec Prometheus/Grafana.  
 - **Réaction** : Playbook d’incident (isolement du conteneur compromis).  
 
