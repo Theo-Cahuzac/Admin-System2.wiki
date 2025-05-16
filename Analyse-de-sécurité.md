@@ -121,12 +121,17 @@ En plus de toutes ces contre-mesures "spécifiques", nous avons aussi implément
 Après réflexion, les photo vont prendre beaucoup trop de place dans la page et donc nous invitons le ou les professeurs à regarder nos wiki qui contiennent plein de photo de nos services sécurisé.
 
 ## **6. Risques Résiduels et Gestion des Incidents**  
-- **Risques Résiduels** : Zero-days sur Nginx/Postfix.  
-- **Plan de Reprise (RTO/RPO)** :  
+
+Even with all measures in place, there remains a residual risk of zero-day vulnerabilities affecting Nginx, mariadb and the rest of our services: until an official patch is released, an attacker could exploit a previously unknown flaw to bypass our protections and compromise the availability or integrity of our web and mail services. So we need to keep a constant eye on security bulletins.
+
+- **Plan de Reprise (RTO/RPO)** : 
+ 
 ### **RTO** (2 h)
+
 Pour garantir un redémarrage en moins de deux heures, on a automatiser le déploiement via la commande docker compose up, ce qui permet de redémarrer rapidement tous les services. De plus, la priorisation des sauvegardes cryptées assure la confidentialité et l'intégrité des données critiques dès la première minute du redéploiement. Cependant, le temps de redémarrage du VPS peut varier en fonction du fournisseur (OVH).
 
 ### **RPO** : (24h) 
+
 Pour garantir un RPO de 24 heures, nous effectuerons des sauvegardes cryptées de la base de données, stockées de manière redondante. Les sauvegardes de la base de données mariadb sont déjà stockées pendant 30 jours. Nous mettrons en place un service de monitoring pour savoir si nous avons été attaqués. En cas d'attaque, nous analyserons les logs afin d'identifier la source et la méthode de celle-ci. Une fois l'attaque analysée, nous adapterons le système pour nous défendre contre celle-ci, puis nous redémarrerons les services conformément au plan RTO.
 ---
 
