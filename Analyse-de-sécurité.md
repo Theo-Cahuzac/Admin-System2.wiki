@@ -90,34 +90,7 @@ Et enfin, pour le VPS, nous avons mis en place la modification du port de connex
 
 En plus de toutes ces contre-mesures "spécifiques", nous avons aussi implémenté des mesures assez générales comme la sécurisation des logs, l’implémentation de sauvegardes régulières, l’évitement des SPOF avec Docker Swarm, et la création de comptes à faibles privilèges.
 
-### **VPS**
 
-
-### **DNS**
-| N° | Contre-Mesure | N du risque assosié |
-|----|---------------|---------------------| 
-| 1  | Activation de DNSSEC et limitation des transferts de zone | 8, 10|
-| 2  | Utilisation de DNS over TLS/HTTPS | 9 |
-| 3  | Restriction d'accès au port 53 via firewall | 8 |
-| 4 | Déploiement d'un serveur DNS secondaire (anti-SPOF) | 10 |
-
-### **Web**
-| N° | Contre-Mesure | N du risque assosié |
-|----|---------------|---------------------|
-| 1  | HTTPS via Let's Encrypt + validation des inputs | 3, 5, 6|
-| 2  | Utilisation de versions fixes des services dans les conteneurs | 3, 6|
-| 3  | Configuration d'un utilisateur DB avec permissions minimales (lecture seule) | 5 |
-
-### **Mail**
-| N° | Contre-Mesure | N du risque assosié |
-|----|---------------|---------------------|
-| 1  | Configuration de SpamAssassin (anti-spam) | (ajouté analyse de risque)|
-| 2  | Utilisation de TLS (mode implicite) | 6 |
-| 3  | Limitation des tentatives de login avec fail2ban |(ajouté analyse de risque) |
-| 4  | Configuration de SPF/DKIM/DMARC | 6 |
-| 5  | Création d'un compte à faibles privilèges | (ajouté analyse de risque) |
-| 6  | Activation des logs | 6 |
-| 7  | Sauvegardes régulières | 10 |
 ### Validations:
 
 **DKIM**
