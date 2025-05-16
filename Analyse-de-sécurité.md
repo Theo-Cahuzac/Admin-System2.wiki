@@ -74,59 +74,49 @@ Pour lutter contre ces risques, nous utilisons les contre-mesures suivantes.
 | 1  | Modification du port de connexion SSH (différent du port par défaut) | 1 |
 | 2  | Utilisation de SSH pour se connecter | 1 |
 | 3  | Désactivation du root login et password login | 1 |
-| 4  | Mise en place d'un firewall iptables (autorisation de ports spécifiques) | 1,2 |
+| 4  | Mise en place d'un firewall iptables (autorisation de ports spécifiques) | 1, 2 |
 | 5  | Utilisation de fail2ban | 1 |
 | 6  | Création de comptes à faibles privilèges | 1 |
 | 7  | Sécurisation/désactivation des comptes à haut privilège | 1 |
 | 8  | Mises à jour système régulières | 1 |
 | 9  | Mise en place de logs pour le suivi des actions sensibles | 1 |
 | 10 | Implémentation de sauvegardes | 9 |
+| 11 | Éviter les SPOF (Docker Swarm pour les futurs services) | 2, 9 |
 
-Non implementé
-| N° | Contre-Mesure | N du risque assosié |
-|----|---------------|---------------------|
-| 11 | Éviter les SPOF (Docker Swarm pour les futurs services) | 2,9 |
-| 12 | Système de monitoring | 2,9 |
 
 ### **DNS**
 | N° | Contre-Mesure | N du risque assosié |
 |----|---------------|---------------------| 
-| 1  | Activation de DNSSEC et limitation des transferts de zone | 7, |
-| 2  | Utilisation de DNS over TLS/HTTPS | |
-| 3  | Désactivation de la récursivité | |
-| 4  | Restriction d'accès au port 53 via firewall | |
-| 5  | Restriction des permissions d'écriture sur les fichiers de configuration | |
-| 6  | Déploiement d'un serveur DNS secondaire (anti-SPOF) | |
-| 7  | Limitation du nombre de requêtes par IP | |
-| 8  | Mise en place de monitoring | |
-| 9  | Validation stricte des réponses DNS | |
-| 10 | Mises à jour régulières de BIND | |
+| 1  | Activation de DNSSEC et limitation des transferts de zone | 7, 9|
+| 2  | Utilisation de DNS over TLS/HTTPS | 8 |
+| 3  | Désactivation de la récursivité | 7 |
+| 4  | Restriction d'accès au port 53 via firewall | 7 |
+| 5 | Déploiement d'un serveur DNS secondaire (anti-SPOF) | 9 |
+| 6  | Validation stricte des réponses DNS | |
 
 ### **Web**
 | N° | Contre-Mesure | N du risque assosié |
 |----|---------------|---------------------|
-| 1  | HTTPS via Let's Encrypt + validation des inputs | |
-| 2  | Utilisation de versions fixes des services dans les conteneurs | |
-| 3  | Configuration d'un utilisateur DB avec permissions minimales (lecture seule) | |
+| 1  | HTTPS via Let's Encrypt + validation des inputs | 3, 4, 5|
+| 2  | Utilisation de versions fixes des services dans les conteneurs | 3, 5|
+| 3  | Configuration d'un utilisateur DB avec permissions minimales (lecture seule) | 4 |
 
 ### **Mail**
 | N° | Contre-Mesure | N du risque assosié |
 |----|---------------|---------------------|
-| 1  | Configuration de SpamAssassin (anti-spam) | |
-| 2  | Utilisation de TLS (mode implicite) | |
-| 3  | Limitation des tentatives de login avec fail2ban | |
-| 4  | Configuration de SPF/DKIM/DMARC | |
-| 5  | Création d'un compte à faibles privilèges | |
-| 6  | Activation des logs | |
-| 7  | Sauvegardes régulières | |
-| 8  | Mises à jour régulières | |
-| 9  | Limitation des logins par IP | |
-| 10 | Quota d'envoi d'emails par heure | |
+| 1  | Configuration de SpamAssassin (anti-spam) | (ajouté analyse de risque)|
+| 2  | Utilisation de TLS (mode implicite) | 6 |
+| 3  | Limitation des tentatives de login avec fail2ban |(ajouté analyse de risque) |
+| 4  | Configuration de SPF/DKIM/DMARC | 6 |
+| 5  | Création d'un compte à faibles privilèges | (ajouté analyse de risque) |
+| 6  | Activation des logs | 6 |
+| 7  | Sauvegardes régulières | (ajouté analyse de risque) |
 
 ## **6. Risques Résiduels et Gestion des Incidents**  
 - **Risques Résiduels** : Zero-days sur Nginx/Postfix.  
 - **Plan de Reprise (RTO/RPO)** :  
-  - **RTO** : 2h (redémarrage depuis backup).  
+  - **RTO** : 2h (redémarrage depuis backup). 
+      On a simplement fait un docker compose qui sait les builds assez rapidement et automatiquement avec la commande `docker compose up`. Cette comande prendera les donnés qui sont sauvegarder. La majorité du temps sera consacrée a redemarer le VPS, a verifier les logs pour voir pourquoi il a crash.
   - **RPO** : 24h (sauvegardes quotidiennes chiffrées).  
 - **Détection** : Monitoring avec Prometheus/Grafana.  
 - **Réaction** : Playbook d’incident (isolement du conteneur compromis).  
