@@ -59,61 +59,65 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
 | 3  |  Exposition aux données(Web)             | Élevée      | Fort   | Élevé  |  Utiliser HTTPS      |  
 | 4  |  Injection Sql (Web)             | Moyenne     | Minime| Élevé  |  Utiliser un utilisateur avec des permissions minimales |  
 | 5  |  XSS(Web)             | Moyenne +     | Fort   | Élevé  |  Sécuriser notre code php et notre base de données |  
-| 6  | Spoofing d’emails               | Moyenne     | Moyen  | Moyen  | Mise en place de SPF/DKIM/DMARC. |                                            | | 7  | Poisoning DNS                        | Moyenne     | Fort    | Élevé  | - Activation DNSSEC- Cache locking et validation stricte |                              | 8  | Interception DNS (MITM)              | Moyenne     | Fort    | Élevé  | - DNS over TLS/HTTPS |                                                                        | 9  | Crash de service (SPOF)              | Moyenne     | Fort    | Élevé  | - Réplication Docker Swarm- Serveur secondaire DNS |
+| 6  | Spoofing d’emails               | Moyenne     | Moyen  | Moyen  | Mise en place de SPF/DKIM/DMARC. |              
+| 7  | Poisoning DNS                        | Moyenne     | Fort    | Élevé  | - Activation DNSSEC- Cache locking et validation stricte |                       | 8  | Interception DNS (MITM)              | Moyenne     | Fort    | Élevé  | - DNS over TLS/HTTPS |
+| 9  | Crash de service (SPOF)              | Moyenne     | Fort    | Élevé  | - Réplication Docker Swarm- Serveur secondaire DNS |
 ---
 
 ## **5. Contre-Mesures**
+Pour lutter contre ces risques, nous utilisons les contre-mesures suivantes.
 
 ### **VPS**
-| N° | Contre-Mesure |
-|----|---------------|
-| 1  | Modification du port de connexion SSH (différent du port par défaut) |
-| 2  | Utilisation de SSH pour se connecter |
-| 3  | Désactivation du root login et password login |
-| 4  | Mise en place d'un firewall iptables (autorisation de ports spécifiques) |
-| 5  | Utilisation de fail2ban |
-| 6  | Création de comptes à faibles privilèges |
-| 7  | Sécurisation/désactivation des comptes à haut privilège |
-| 8  | Mises à jour système régulières |
-| 9  | Mise en place de logs pour le suivi des actions sensibles |
-| 10 | Implémentation de sauvegardes |
-| 11 | Éviter les SPOF (Docker Swarm pour les futurs services) |
-| 12 | Système de monitoring |
+| N° | Contre-Mesure | N du risque assosié |
+|----|---------------|---------------------|
+| 1  | Modification du port de connexion SSH (différent du port par défaut) | 1 |
+| 2  | Utilisation de SSH pour se connecter | 1 |
+| 3  | Désactivation du root login et password login | 1 |
+| 4  | Mise en place d'un firewall iptables (autorisation de ports spécifiques) | 1,2 |
+| 5  | Utilisation de fail2ban | 1 |
+| 6  | Création de comptes à faibles privilèges | 1 |
+| 7  | Sécurisation/désactivation des comptes à haut privilège | 1 |
+| 8  | Mises à jour système régulières | 1 |
+| 9  | Mise en place de logs pour le suivi des actions sensibles | 1 |
+| 10 | Implémentation de sauvegardes | 9 |
+Non implementé
+| 11 | Éviter les SPOF (Docker Swarm pour les futurs services) | 2,9 |
+| 12 | Système de monitoring | 2,9 |
 
 ### **DNS**
-| N° | Contre-Mesure |
-|----|---------------|
-| 1  | Activation de DNSSEC et limitation des transferts de zone |
-| 2  | Utilisation de DNS over TLS/HTTPS |
-| 3  | Désactivation de la récursivité |
-| 4  | Restriction d'accès au port 53 via firewall |
-| 5  | Restriction des permissions d'écriture sur les fichiers de configuration |
-| 6  | Déploiement d'un serveur DNS secondaire (anti-SPOF) |
-| 7  | Limitation du nombre de requêtes par IP |
-| 8  | Mise en place de monitoring |
-| 9  | Validation stricte des réponses DNS |
-| 10 | Mises à jour régulières de BIND |
+| N° | Contre-Mesure | N du risque assosié |
+|----|---------------|---------------------| |
+| 1  | Activation de DNSSEC et limitation des transferts de zone | |
+| 2  | Utilisation de DNS over TLS/HTTPS | |
+| 3  | Désactivation de la récursivité | |
+| 4  | Restriction d'accès au port 53 via firewall | |
+| 5  | Restriction des permissions d'écriture sur les fichiers de configuration | |
+| 6  | Déploiement d'un serveur DNS secondaire (anti-SPOF) | |
+| 7  | Limitation du nombre de requêtes par IP | |
+| 8  | Mise en place de monitoring | |
+| 9  | Validation stricte des réponses DNS | |
+| 10 | Mises à jour régulières de BIND | |
 
 ### **Web**
-| N° | Contre-Mesure |
-|----|---------------|
-| 1  | HTTPS via Let's Encrypt + validation des inputs |
-| 2  | Utilisation de versions fixes des services dans les conteneurs |
-| 3  | Configuration d'un utilisateur DB avec permissions minimales (lecture seule) |
+| N° | Contre-Mesure | N du risque assosié |
+|----|---------------|---------------------|
+| 1  | HTTPS via Let's Encrypt + validation des inputs | |
+| 2  | Utilisation de versions fixes des services dans les conteneurs | |
+| 3  | Configuration d'un utilisateur DB avec permissions minimales (lecture seule) | |
 
 ### **Mail**
-| N° | Contre-Mesure |
-|----|---------------|
-| 1  | Configuration de SpamAssassin (anti-spam) |
-| 2  | Utilisation de TLS (mode implicite) |
-| 3  | Limitation des tentatives de login avec fail2ban |
-| 4  | Configuration de SPF/DKIM/DMARC |
-| 5  | Création d'un compte à faibles privilèges |
-| 6  | Activation des logs |
-| 7  | Sauvegardes régulières |
-| 8  | Mises à jour régulières |
-| 9  | Limitation des logins par IP |
-| 10 | Quota d'envoi d'emails par heure |
+| N° | Contre-Mesure | N du risque assosié |
+|----|---------------|---------------------|
+| 1  | Configuration de SpamAssassin (anti-spam) | |
+| 2  | Utilisation de TLS (mode implicite) | |
+| 3  | Limitation des tentatives de login avec fail2ban | |
+| 4  | Configuration de SPF/DKIM/DMARC | |
+| 5  | Création d'un compte à faibles privilèges | |
+| 6  | Activation des logs | |
+| 7  | Sauvegardes régulières | |
+| 8  | Mises à jour régulières | |
+| 9  | Limitation des logins par IP | |
+| 10 | Quota d'envoi d'emails par heure | |
 
 ## **6. Risques Résiduels et Gestion des Incidents**  
 - **Risques Résiduels** : Zero-days sur Nginx/Postfix.  
