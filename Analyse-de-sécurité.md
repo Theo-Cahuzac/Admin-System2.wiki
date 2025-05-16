@@ -93,6 +93,8 @@ En plus de toutes ces contre-mesures "spécifiques", nous avons aussi implément
 
 ### Validations:
 
+
+
 **DKIM**
 
 ![433132482-552efccc-6e0f-418a-b173-53263369ccf1](https://github.com/user-attachments/assets/d878e3f7-baa6-428d-860b-fb2e0f6d901f)
@@ -101,6 +103,8 @@ En plus de toutes ces contre-mesures "spécifiques", nous avons aussi implément
 
 ![433122109-a917f322-47f8-481c-a3eb-28b2c1cf306d](https://github.com/user-attachments/assets/cee07fa4-d4d2-4fa9-a1c5-c69f124ea33a)
 
+
+Après réflexion, les photo vont prendre beaucoup trop de place dans la page et donc nous invitons le ou les professeurs à regarder nos wiki qui contiennent plein de photo de nos services sécurisé.
 
 ## **6. Risques Résiduels et Gestion des Incidents**  
 - **Risques Résiduels** : Zero-days sur Nginx/Postfix.  
