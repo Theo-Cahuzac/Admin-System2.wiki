@@ -52,45 +52,45 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
 ---
 
 ## **4. Analyse des Risques**  
-Pour garantir la sécurité selon la triade CIA (Confidentialité, Intégrité, Disponibilité) pour chaque service, nous avons analysé les risques en fonction leur impacts et leur probabilité.
+Pour garantir la sécurité selon la triade CIA (Confidentialité, Intégrité, Disponibilité) pour chaque service, nous avons analysé les risques en fonction de leur impact et de leur probabilité.
 
-Dans cette analyse, nous avons réparti les risques en quatres catégories: Une pour le service web, une autre pour le service DNS, une pour mail et la dernière pour tout ce qui concerne le VPS. Il est donc possible qu'un risque appartienne à plusieurs catégories mais nous avons estimé que cette organisation rendait l'analyse plus claire.
+Dans cette analyse, nous avons réparti les risques en quatre catégories : une pour le service web, une autre pour le service DNS, une pour le mail et la dernière pour tout ce qui concerne le VPS. Il est donc possible qu’un risque appartienne à plusieurs catégories, mais nous avons estimé que cette organisation rendait l’analyse plus claire.
 
-En premier nous avons les menaces lié au service web. En effet, la partie web est très vulnérable dès le moment où elle est mise en ligne : attaque XSS (cross site scripting), injection SQL, exposition de données sensible en clair (mdp et identifiant directement dans le code, mdp et id dans l'en-tête http).
-Leurs probabilité est élevée, l'impact est très élevé et le risque est aussi très élevé. Les contre mesures sont relativement simple : la plus basique contre les injections SQL est d'implémenter des requêtes paramétrées. Pour le XSS c'est aussi très simple, nettoyer systématiquement les entrées utilisateurs.
-Et enfin, l'exposition des données en clair peut être empêcher en évitant de mettre en clair des données sensibles dans du code ou de commit avec git par exemple des fichier .env contenant des variables importantes. Quant au http la solution est simple, utiliser HTTPS.
+En premier, nous avons les menaces liées au service web. En effet, la partie web est très vulnérable dès le moment où elle est mise en ligne : attaque XSS (cross-site scripting), injection SQL, exposition de données sensibles en clair (mdp et identifiant directement dans le code, mdp et id dans l’en-tête HTTP).
+Leur probabilité est élevée, l’impact est très élevé et le risque est aussi très élevé. Les contre-mesures sont relativement simples : la plus basique contre les injections SQL est d’implémenter des requêtes paramétrées. Pour le XSS, c’est aussi très simple : nettoyer systématiquement les entrées utilisateur.
+Et enfin, l’exposition des données en clair peut être empêchée en évitant de mettre en clair des données sensibles dans du code ou de committer avec git, par exemple des fichiers .env contenant des variables importantes. Quant au HTTP, la solution est simple : utiliser HTTPS.
 
-Pour la suite nous avons tout ce qui concerne le DNS donc le cache poisoning et l'interception DNS (MITM). Leurs risques est élevée, ma probabilité est Moyenne et l'impact est élevée aussi car le cache poisoning peut mener à du vol d'information confidentielle d'un ou plusieurs utilisateurs.
-Pour se protéger du cache poisoning : Activer DNSSEC. Quand à l'interception DNS il faut activer DNS over TLS pour chiffrer tout ce qui est envoyé.
+Pour la suite, nous avons tout ce qui concerne le DNS, donc le cache poisoning et l’interception DNS (MITM). Leurs risques sont élevés, la probabilité est moyenne et l’impact est élevé aussi, car le cache poisoning peut mener à du vol d’informations confidentielles d’un ou plusieurs utilisateurs.
+Pour se protéger du cache poisoning : activer DNSSEC. Quant à l’interception DNS, il faut activer DNS over TLS pour chiffrer tout ce qui est envoyé.
 
-Ensuite nous avons le service mail qui contient aussi son lot de menace, à commencé par le sniffing d'emails qui consiste à intercepter, capturer et lire les paquets mail. Ensuite il y à le spoofing d'email ou les données sont ont été modifié par un attaquant lors de la transmission. Enfin, les courrier indésirable que tout le monde connait. Le spoofing d'email à un risque élevée pour une probabilité moyenne mais un impact élevé. le sniffing à un risque moyen, un impact moyen et une probabilité moyenne. Les spams ont un risque moyen, impact élevé et probabilité très élevé.
-Pour se protéger de tout ça : mise en place de SPF/DKIM/DMARC pour le spoofing, pour le sniffing : utiliser le chiffrement TLS/STARTTLS et enfin pour les spam : filtre anti-spam spamAssassin.
+Ensuite, nous avons le service mail qui contient aussi son lot de menaces, à commencer par le sniffing d’emails qui consiste à intercepter, capturer et lire les paquets mail. Ensuite, il y a le spoofing d’emails où les données ont été modifiées par un attaquant lors de la transmission. Enfin, les courriers indésirables que tout le monde connaît.
+Le spoofing d’emails a un risque élevé pour une probabilité moyenne mais un impact élevé. Le sniffing a un risque moyen, un impact moyen et une probabilité moyenne. Les spams ont un risque moyen, un impact élevé et une probabilité très élevée.
+Pour se protéger de tout ça : mise en place de SPF/DKIM/DMARC pour le spoofing ; pour le sniffing : utiliser le chiffrement TLS/STARTTLS ; et enfin pour les spams : filtre anti-spam SpamAssassin.
 
 Nous voilà dans la dernière catégorie, celle du VPS.
-Les trois menaces majeurs sont : Le crash de service (SPOF) avec un risque élevé, un impact très élevé et une probabilité élevé.
-Le DDOS du VPS qui lui est moins probable (probabilité moyenne), à un impact élevé et un risque élevé.
-Le Bruteforce ssh pour accèder au vps : probabilité moyenne, risque élevé, impact, élevé.
-La contre mesure pour le crash de service est d'avoir une réplication avec docker swarm; pour le ddos c'est la limitation du débit avec iptables. Et pour le Bruteforce ssh, déjà fermer le port 22 et mettre l'accès ssh sur un autre port mais c'est facilement trouvable avec nmap. Donc activer fail2ban.
+Les trois menaces majeures sont : le crash de service (SPOF) avec un risque élevé, un impact très élevé et une probabilité élevée.
+Le DDoS du VPS, qui lui est moins probable (probabilité moyenne), a un impact élevé et un risque élevé.
+Le bruteforce SSH pour accéder au VPS : probabilité moyenne, risque élevé, impact élevé.
+La contre-mesure pour le crash de service est d’avoir une réplication avec Docker Swarm ; pour le DDoS, c’est la limitation du débit avec iptables. Et pour le bruteforce SSH : déjà fermer le port 22 et mettre l’accès SSH sur un autre port, mais c’est facilement trouvable avec Nmap. Donc activer Fail2ban.
 
 
 ---
 
 ## **5. Contre-Mesures**
-Pour lutter contre ces risques, nous utilisons les contre-mesures suivantes.
+Après avoir énuméré les risques, il est temps de trouver et d'appliquer des contre-mesures.
+Comme pour le point précédent, nous avons séparé chaque contre-mesure en quatre catégories, chaque catégorie étant la même que dans le point précédent.
+
+Pour le service web, les contre-mesures sont identiques à ce qui a été dit plus tôt, c'est-à-dire la mise en place de requêtes paramétrées pour les injections SQL, le nettoyage et la validation des entrées utilisateur pour le XSS, et l'utilisation de HTTPS avec Let's Encrypt au lieu d'HTTP. Nous avons aussi mis en place un utilisateur à moindres privilèges pour la lecture et la modification des données de la DB afin d'éviter les suppressions ou modifications sans autorisation.
+
+Pour le service DNS, nous avons activé DNSSEC et limité le transfert de zone. Bien sûr, nous avons mis en place DNS over TLS/HTTPS pour crypter les paquets DNS. En plus de tout cela, un DNS secondaire est mis en place pour éviter un SPOF.
+
+Pour le service mail, nous avons configuré SpamAssassin pour le spam, utilisé TLS pour crypter les paquets mail, configuré SPF/DKIM/DMARC, et enfin limité les tentatives de connexion avec Fail2ban.
+
+Et enfin, pour le VPS, nous avons mis en place la modification du port de connexion SSH (avec la fermeture du port 22 par défaut), la désactivation du root login et du password login ainsi que toute connexion avec un mot de passe, la mise en place d’un firewall iptables qui n’autorise que certains ports spécifiques, l’utilisation de Fail2ban, la désactivation de comptes à hauts privilèges, et bien sûr les mises à jour régulières.
+
+En plus de toutes ces contre-mesures "spécifiques", nous avons aussi implémenté des mesures assez générales comme la sécurisation des logs, l’implémentation de sauvegardes régulières, l’évitement des SPOF avec Docker Swarm, et la création de comptes à faibles privilèges.
 
 ### **VPS**
-| N° | Contre-Mesure | N du risque assosié |
-|----|---------------|---------------------|
-| 1  | Modification du port de connexion SSH (différent du port par défaut) | 1 |
-| 2  | Désactivation du root login et password login | 1 |
-| 3  | Mise en place d'un firewall iptables (autorisation de ports spécifiques) | 1, 2 |
-| 4  | Utilisation de fail2ban | 1 |
-| 5  | Création de comptes à faibles privilèges | 1 |
-| 6  | Sécurisation/désactivation des comptes à haut privilège | 1 |
-| 7  | Mises à jour système régulières | 1 |
-| 8  | Mise en place de logs pour le suivi des actions sensibles | 1 |
-| 9 | Implémentation de sauvegardes | 9 |
-| 10 | Éviter les SPOF (Docker Swarm pour les futurs services) | 2, 10 |
 
 
 ### **DNS**
@@ -168,3 +168,6 @@ Sensitive Data Exposure – Poor encryption leading to leaked passwords or perso
 * Ce risque est bon car il s'agit d'une menace très réelle. Heureusement, nous utilisons https pour nous en protéger.
 
 Nous avons fait de même pour certain risque et vunerabilités, mais par souci de concision, nous n'énumérerons pas toutes les analyses dans l'annexe.
+
+De plus j'ai demandé à chatgpt de corriger seulement les fautes d'orthographes et de grammaire. Voici le lien de la conversation : https://chatgpt.com/share/6827669f-a7e0-800a-b90e-182dcadd798f
+ 
