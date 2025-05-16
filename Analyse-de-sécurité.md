@@ -58,12 +58,13 @@ Pour garentir la securité du triade CIA pour chaque service on analyse les risq
 | 1  | Exploitation du VPS   | Élevée      | Fort   | Élevé  | Restreindre l’accès TCP avec TLS. |  
 | 2  | DDoS sur le VPS                    | Moyenne     | Fort   | Élevé  | Limitation du débit via iptables.    |  
 | 3  |  Exposition aux données(Web)             | Élevée      | Fort   | Élevé  |  Utiliser HTTPS      |  
-| 4  |  Injection Sql (Web)             | Moyenne     | Minime| Élevé  |  Utiliser un utilisateur avec des permissions minimales |  
-| 5  |  XSS(Web)             | Moyenne +     | Fort   | Élevé  |  Sécuriser notre code php et notre base de données |  
-| 6  | Spoofing d’emails               | Moyenne     | Moyen  | Moyen  | Mise en place de SPF/DKIM/DMARC. |              
-| 7  | Poisoning DNS                        | Moyenne     | Fort    | Élevé  | - Activation DNSSEC- Cache locking et validation stricte |               
-| 8  | Interception DNS (MITM)              | Moyenne     | Fort    | Élevé  | - DNS over TLS/HTTPS |
-| 9  | Crash de service (SPOF)              | Moyenne     | Fort    | Élevé  | - Réplication Docker Swarm- Serveur secondaire DNS |
+| 4  | Bruteforce SSH                   | Fort      |  Fort + | Fort  | Utiliser Fail to ban |
+| 5  |  Injection Sql (Web)             | Moyenne     | Minime| Élevé  |  Utiliser un utilisateur avec des permissions minimales |  
+| 6  |  XSS(Web)             | Moyenne +     | Fort   | Élevé  |  Sécuriser notre code php et notre base de données |  
+| 7  | Spoofing d’emails               | Moyenne     | Moyen  | Moyen  | Mise en place de SPF/DKIM/DMARC. |              
+| 8  | Poisoning DNS                        | Moyenne     | Fort    | Élevé  | - Activation DNSSEC- Cache locking et validation stricte |               
+| 9  | Interception DNS (MITM)              | Moyenne     | Fort    | Élevé  | - DNS over TLS/HTTPS |
+| 10  | Crash de service (SPOF)              | Moyenne     | Fort    | Élevé  | - Réplication Docker Swarm- Serveur secondaire DNS |
 ---
 
 ## **5. Contre-Mesures**
@@ -82,17 +83,16 @@ Pour lutter contre ces risques, nous utilisons les contre-mesures suivantes.
 | 8  | Mises à jour système régulières | 1 |
 | 9  | Mise en place de logs pour le suivi des actions sensibles | 1 |
 | 10 | Implémentation de sauvegardes | 9 |
-| 11 | Éviter les SPOF (Docker Swarm pour les futurs services) | 2, 9 |
+| 11 | Éviter les SPOF (Docker Swarm pour les futurs services) | 2, 10 |
 
 
 ### **DNS**
 | N° | Contre-Mesure | N du risque assosié |
 |----|---------------|---------------------| 
-| 1  | Activation de DNSSEC et limitation des transferts de zone | 7, 9|
-| 2  | Utilisation de DNS over TLS/HTTPS | 8 |
-| 3  | Désactivation de la récursivité | 7 |
-| 4  | Restriction d'accès au port 53 via firewall | 7 |
-| 5 | Déploiement d'un serveur DNS secondaire (anti-SPOF) | 9 |
+| 1  | Activation de DNSSEC et limitation des transferts de zone | 8, 10|
+| 2  | Utilisation de DNS over TLS/HTTPS | 9 |
+| 3  | Restriction d'accès au port 53 via firewall | 8 |
+| 4 | Déploiement d'un serveur DNS secondaire (anti-SPOF) | 10 |
 
 ### **Web**
 | N° | Contre-Mesure | N du risque assosié |
