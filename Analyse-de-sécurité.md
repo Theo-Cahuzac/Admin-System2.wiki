@@ -149,4 +149,4 @@ Sensitive Data Exposure – Poor encryption leading to leaked passwords or perso
 
 * Ce risque est bon car il s'agit d'une menace très réelle. Heureusement, nous utilisons https pour nous en protéger.
 
-Nous avons fait de même pour chaque risque donné, mais par souci de concision, nous n'énumérerons pas toutes les analyses dans l'annexe.
+Nous avons fait de même pour certain risque et vunerabilités, mais par souci de concision, nous n'énumérerons pas toutes les analyses dans l'annexe.
