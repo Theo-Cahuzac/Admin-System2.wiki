@@ -92,7 +92,6 @@ Pour lutter contre ces risques, nous utilisons les contre-mesures suivantes.
 | 3  | Désactivation de la récursivité | 7 |
 | 4  | Restriction d'accès au port 53 via firewall | 7 |
 | 5 | Déploiement d'un serveur DNS secondaire (anti-SPOF) | 9 |
-| 6  | Validation stricte des réponses DNS | |
 
 ### **Web**
 | N° | Contre-Mesure | N du risque assosié |
