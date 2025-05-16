@@ -80,7 +80,10 @@ Pour lutter contre ces risques, nous utilisons les contre-mesures suivantes.
 | 8  | Mises à jour système régulières | 1 |
 | 9  | Mise en place de logs pour le suivi des actions sensibles | 1 |
 | 10 | Implémentation de sauvegardes | 9 |
+
 Non implementé
+| N° | Contre-Mesure | N du risque assosié |
+|----|---------------|---------------------|
 | 11 | Éviter les SPOF (Docker Swarm pour les futurs services) | 2,9 |
 | 12 | Système de monitoring | 2,9 |
 
