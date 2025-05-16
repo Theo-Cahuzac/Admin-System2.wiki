@@ -113,7 +113,11 @@ Pour lutter contre ces risques, nous utilisons les contre-mesures suivantes.
 | 7  | Sauvegardes régulières | 10 |
 ### Validations:
 
+**DKIM**
+
 ![433132482-552efccc-6e0f-418a-b173-53263369ccf1](https://github.com/user-attachments/assets/d878e3f7-baa6-428d-860b-fb2e0f6d901f)
+
+**Anti-Spam**
 
 ![433122109-a917f322-47f8-481c-a3eb-28b2c1cf306d](https://github.com/user-attachments/assets/cee07fa4-d4d2-4fa9-a1c5-c69f124ea33a)
 
