@@ -37,18 +37,18 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
 ## **3. Vulnérabilités et Menaces (Triade CIA)**
 | Service   | CIA Aspect    | Vulnérabilités | Menaces | Atténuations (le cas échéant) |
 |-----------|--------------|----------------|---------|-------------------------------|
-| **VPS**   | **Confidentialité** | - Login root<br>- Mot de passe faible<br>- Port SSH 22 ouvert<br>- Ports inactifs<br>- Pas de firewall/fail2ban | - Accès root<br>- Bruteforce SSH<br>- Cassage mot de passe<br>- Vol de données | - |
+| **VPS**   | **Confidentialité** | - Login root<br>- Mot de passe faible -Port SSH exposée| - Accès root<br>- Bruteforce SSH<br>- Cassage mot de passe<br>- Vol de données |-Changement du port actif pour le ssh <br>- Utilisation firewall/fail2ban |
 |           | **Intégrité**       | - Comptes à haut privilèges<br>- Pas de backup/logs<br>- Système non mis à jour<br>- Droits mal configurés | - Modification fichiers config<br>- Manipulation données | - |
-|           | **Disponibilité**    | - Pas de backup<br>- Pas de monitoring<br>- SPOF<br>- Surconsommation ressources | - Crash système<br>- DDoS/DoS<br>- Suppression fichiers critiques | - |
-| **DNS**   | **Confidentialité** | - Requêtes non chiffrées<br>- Récursivité activée<br>- Logs non protégés | - Interception trafic<br>- DNS tunneling<br>- Profilage | - |
-|           | **Intégrité**       | - Droits mal configurés<br>- Pas de DNSSEC<br>- Cache non protégé<br>- Mises à jour DNS non restreintes | - Cache poisoning<br>- MITM<br>- DNS Spoofing | - |
-|           | **Disponibilité**    | - Pas de serveur secondaire<br>- Pas de monitoring<br>- Pas de limite de requêtes<br>- Service tourne en root | - DDoS/DoS<br>- Flood récursif<br>- Crash | - |
+|           | **Disponibilité**    | - Perte des donner lors d'un crash- Pas de monitoring<br>- SPOF<br>- Surconsommation ressources | - Crash système<br>- DDoS/DoS<br>- Suppression fichiers critiques | - Implementations de Backups |
+| **DNS**   | **Confidentialité** | - Requêtes non chiffrées<br>- Logs non protégés | - Interception trafic<br>- DNS tunneling<br>- Profilage | - DNS over TLS/HTTPS |
+|           | **Intégrité**       | - Droits mal configurés<br>- Pas de DNSSEC<br>- Cache non protégé<br>- Mises à jour DNS non restreintes | - Cache poisoning<br>- MITM<br>- DNS Spoofing | -Docker Swarm |
+|           | **Disponibilité**    | - Pas de limite de requêtest | - DDoS/DoS<br>- Flood récursif<br>- Crash | - Limitation du débit via iptable |
 | **Web**   | **Confidentialité** | - Erreurs système exposées<br>- Variables DB exposées<br>- HTTP non chiffré | - Fuite infos sensibles<br>- Interception données<br>- Accès DB non autorisé | - Isolation Docker<br>- Variables d'environnement<br>- Permissions minimales DB<br>- HTTPS forcé |
 |           | **Intégrité**       | - XSS Stocké (printf non échappé)<br>- Pas de validation données | - Injection code<br>- Actions non autorisées<br>- Corruption fichiers | - Pas de formulaires modifiables<br>- DB en lecture seule<br>- Conteneurisation |
 |           | **Disponibilité**    | - Architecture monolithique<br>- Pas de rate limiting<br>- Certificats manuels<br>- Dépendance DB unique | - DDoS<br>- Expiration certificats<br>- Panne DB | - Volumes Docker<br>- Isolation processus<br>- Supervision manuelle |
-| **Mail**  | **Confidentialité** | - Message en claire <br>- Authentification en clair<br>- Mails stockés en clair<br>- Logs non chiffrés | - Interception emails/identifiants<br>- Fuite mails<br>- Usurpation | Chiffrement |
-|           | **Intégrité**       | - Accès root<br>- Permissions mal configurées<br>- Pas de SPF/DKIM<br>- Pas de anti-spam | - Modification mails<br>- Phishing<br>- Spam | - |
-|           | **Disponibilité**    | - Pas de backup<br>- Pas de monitoring<br>- Pas de limite utilisateurs/IP<br>- Gestion ressources absente | - DoS<br>- Spam massif<br>- Saturation mémoire<br>- Blacklisting | - |
+| **Mail**  | **Confidentialité** | - Message en claire <br>- Authentification en clair<br>- Mails stockés en clair<br>- Logs non chiffrés | - Interception emails/identifiants<br>- Fuite mails<br>- Usurpation | Chiffrement avec TLs|
+|           | **Intégrité**       | - Accès root<br> - Spam | - Modification mails<br>- Phishing| - IMmlementation d'un antispam |
+|           | **Disponibilité**    | - perte de donnés <br>- Pas de limite utilisateurs/IP<br>- Gestion ressources absente | - DoS<br>- Spam massif<br>- Saturation mémoire<br>- Blacklisting | -  Quotas IP <br> -Monitoring des files d’attente (Exim/ Postfix)<br> -Imitation des connexions SMTP pour éviter le DoS.|
 ---
 
 ## **4. Analyse des Risques**  
