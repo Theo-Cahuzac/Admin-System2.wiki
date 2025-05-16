@@ -52,6 +52,7 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
 ---
 
 ## **4. Analyse des Risques**  
+Pour garentir la securité du triade CIA pour chaque service on analyse les risques par leur impacts et leur probabilité.
 | #  | Menace                          | Probabilité | Impact | Risque | Contre-Mesures Prioritaires      |  
 |----|----------------------------------|-------------|--------|--------|-----------------------------------|  
 | 1  | Exploitation du VPS   | Élevée      | Fort   | Élevé  | Restreindre l’accès TCP avec TLS. |  
