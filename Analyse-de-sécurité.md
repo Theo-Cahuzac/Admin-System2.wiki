@@ -52,19 +52,27 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
 ---
 
 ## **4. Analyse des Risques**  
-Pour garentir la securité du triade CIA pour chaque service on analyse les risques par leur impacts et leur probabilité.
-| #  | Menace                          | Probabilité | Impact | Risque | Contre-Mesures Prioritaires      |  
-|----|----------------------------------|-------------|--------|--------|-----------------------------------|  
-| 1  | Exploitation du VPS   | Élevée      | Fort   | Élevé  | Restreindre l’accès TCP avec TLS. |  
-| 2  | DDoS sur le VPS                    | Moyenne     | Fort   | Élevé  | Limitation du débit via iptables.    |  
-| 3  |  Exposition aux données(Web)             | Élevée      | Fort   | Élevé  |  Utiliser HTTPS      |  
-| 4  | Bruteforce SSH                   | Fort      |  Fort + | Fort  | Utiliser Fail to ban |
-| 5  |  Injection Sql (Web)             | Moyenne     | Minime| Élevé  |  Utiliser un utilisateur avec des permissions minimales |  
-| 6  |  XSS(Web)             | Moyenne +     | Fort   | Élevé  |  Sécuriser notre code php et notre base de données |  
-| 7  | Spoofing d’emails               | Moyenne     | Moyen  | Moyen  | Mise en place de SPF/DKIM/DMARC. |              
-| 8  | Poisoning DNS                        | Moyenne     | Fort    | Élevé  | - Activation DNSSEC- Cache locking et validation stricte |               
-| 9  | Interception DNS (MITM)              | Moyenne     | Fort    | Élevé  | - DNS over TLS/HTTPS |
-| 10  | Crash de service (SPOF)              | Moyenne     | Fort    | Élevé  | - Réplication Docker Swarm- Serveur secondaire DNS |
+Pour garantir la sécurité selon la triade CIA (Confidentialité, Intégrité, Disponibilité) pour chaque service, nous avons analysé les risques en fonction leur impacts et leur probabilité.
+
+Dans cette analyse, nous avons réparti les risques en quatres catégories: Une pour le service web, une autre pour le service DNS, une pour mail et la dernière pour tout ce qui concerne le VPS. Il est donc possible qu'un risque appartienne à plusieurs catégories mais nous avons estimé que cette organisation rendait l'analyse plus claire.
+
+En premier nous avons les menaces lié au service web. En effet, la partie web est très vulnérable dès le moment où elle est mise en ligne : attaque XSS (cross site scripting), injection SQL, exposition de données sensible en clair (mdp et identifiant directement dans le code, mdp et id dans l'en-tête http).
+Leurs probabilité est élevée, l'impact est très élevé et le risque est aussi très élevé. Les contre mesures sont relativement simple : la plus basique contre les injections SQL est d'implémenter des requêtes paramétrées. Pour le XSS c'est aussi très simple, nettoyer systématiquement les entrées utilisateurs.
+Et enfin, l'exposition des données en clair peut être empêcher en évitant de mettre en clair des données sensibles dans du code ou de commit avec git par exemple des fichier .env contenant des variables importantes. Quant au http la solution est simple, utiliser HTTPS.
+
+Pour la suite nous avons tout ce qui concerne le DNS donc le cache poisoning et l'interception DNS (MITM). Leurs risques est élevée, ma probabilité est Moyenne et l'impact est élevée aussi car le cache poisoning peut mener à du vol d'information confidentielle d'un ou plusieurs utilisateurs.
+Pour se protéger du cache poisoning : Activer DNSSEC. Quand à l'interception DNS il faut activer DNS over TLS pour chiffrer tout ce qui est envoyé.
+
+Ensuite nous avons le service mail qui contient aussi son lot de menace, à commencé par le sniffing d'emails qui consiste à intercepter, capturer et lire les paquets mail. Ensuite il y à le spoofing d'email ou les données sont ont été modifié par un attaquant lors de la transmission. Enfin, les courrier indésirable que tout le monde connait. Le spoofing d'email à un risque élevée pour une probabilité moyenne mais un impact élevé. le sniffing à un risque moyen, un impact moyen et une probabilité moyenne. Les spams ont un risque moyen, impact élevé et probabilité très élevé.
+Pour se protéger de tout ça : mise en place de SPF/DKIM/DMARC pour le spoofing, pour le sniffing : utiliser le chiffrement TLS/STARTTLS et enfin pour les spam : filtre anti-spam spamAssassin.
+
+Nous voilà dans la dernière catégorie, celle du VPS.
+Les trois menaces majeurs sont : Le crash de service (SPOF) avec un risque élevé, un impact très élevé et une probabilité élevé.
+Le DDOS du VPS qui lui est moins probable (probabilité moyenne), à un impact élevé et un risque élevé.
+Le Bruteforce ssh pour accèder au vps : probabilité moyenne, risque élevé, impact, élevé.
+La contre mesure pour le crash de service est d'avoir une réplication avec docker swarm; pour le ddos c'est la limitation du débit avec iptables. Et pour le Bruteforce ssh, déjà fermer le port 22 et mettre l'accès ssh sur un autre port mais c'est facilement trouvable avec nmap. Donc activer fail2ban.
+
+
 ---
 
 ## **5. Contre-Mesures**
