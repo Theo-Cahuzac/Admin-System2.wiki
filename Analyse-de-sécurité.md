@@ -39,7 +39,7 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
 |-----------|--------------|----------------|---------|-------------------------------|
 | **VPS**   | **Confidentialité** | - Login root<br>- Mot de passe faible -Port SSH exposée| - Accès root<br>- Bruteforce SSH<br>- Cassage mot de passe<br>- Vol de données |-Changement du port actif pour le ssh <br>- Utilisation firewall/fail2ban |
 |           | **Intégrité**       | - Comptes à haut privilèges<br>- Système non mis à jour<br> | - Modification fichiers config<br>- Manipulation données | - Implentation d'un compte a moindre privilege |
-|           | **Disponibilité**    | - Perte des donner lors d'un crash- Pas de monitoring<br>- SPOF<br>- Surconsommation ressources | - Crash système<br>- DDoS/DoS<br>- Suppression fichiers critiques | - Implementations de Backups |
+|           | **Disponibilité**    | - Perte des donner lors d'un crash <br>- Pas de monitoring<br>- SPOF<br>- Surconsommation ressources | - Crash système<br>- DDoS/DoS<br>- Suppression fichiers critiques | - Implementations de Backups |
 | **DNS**   | **Confidentialité** | - Requêtes non chiffrées<br>- Logs non protégés | - Interception trafic<br>- DNS tunneling<br>- Profilage | - DNS over TLS/HTTPS |
 |           | **Intégrité**       | - Droits mal configurés<br>- Cache non protégé<br> | - Cache poisoning<br>- MITM<br>- DNS Spoofing | -Docker Swarm<br> - Implementation du DNSSEC |
 |           | **Disponibilité**    | - Pas de limite de requêtest | - DDoS/DoS<br>- Flood récursif<br>- Crash | - Limitation du débit via iptable |
