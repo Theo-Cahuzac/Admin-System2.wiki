@@ -47,7 +47,7 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
 |           | **Intégrité**       | - XSS Stocké (printf non échappé)<br>- Pas de validation données | - Injection code<br>- Actions non autorisées<br>- Corruption fichiers | - Pas de formulaires modifiables<br>- DB en lecture seule<br>- Conteneurisation |
 |           | **Disponibilité**    | - Architecture monolithique<br>- Pas de rate limiting<br>- Certificats manuels<br>- Dépendance DB unique | - DDoS<br>- Expiration certificats<br>- Panne DB | - Volumes Docker<br>- Isolation processus<br>- Supervision manuelle |
 | **Mail**  | **Confidentialité** | - Message en claire <br>- Authentification en clair<br>- Mails stockés en clair<br>- Logs non chiffrés | - Interception emails/identifiants<br>- Fuite mails<br>- Usurpation | - Chiffrement avec TLS|
-|           | **Intégrité**       | - Accès root<br> - Spam | - Modification mails<br>- Phishing| - Implementation d'un antispam |
+|           | **Intégrité**       | - Accès root<br> - Spam | - Modification mails<br>- Phishing| - Implementation d'un antispam <br> - Utilisateur a moindre permision |
 |           | **Disponibilité**    | - perte de donnés <br>- Pas de limite utilisateurs/IP<br>- Gestion ressources absente | - DoS<br>- Spam massif<br>- Saturation mémoire<br>- Blacklisting | -  Quotas IP <br> - Monitoring des files d’attente (Exim/ Postfix)<br> - Limitation des connexions SMTP pour éviter le DoS.|
 ---
 
