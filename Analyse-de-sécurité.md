@@ -41,7 +41,7 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
 |           | **Intégrité**       | - Comptes à haut privilèges<br>- Système non mis à jour<br> | - Modification fichiers config<br>- Manipulation données | - Implentation d'un compte a moindre privilege |
 |           | **Disponibilité**    | - Perte des donner lors d'un crash- Pas de monitoring<br>- SPOF<br>- Surconsommation ressources | - Crash système<br>- DDoS/DoS<br>- Suppression fichiers critiques | - Implementations de Backups |
 | **DNS**   | **Confidentialité** | - Requêtes non chiffrées<br>- Logs non protégés | - Interception trafic<br>- DNS tunneling<br>- Profilage | - DNS over TLS/HTTPS |
-|           | **Intégrité**       | - Droits mal configurés<br>- Pas de DNSSEC<br>- Cache non protégé<br>- Mises à jour DNS non restreintes | - Cache poisoning<br>- MITM<br>- DNS Spoofing | -Docker Swarm |
+|           | **Intégrité**       | - Droits mal configurés<br>- Cache non protégé<br> | - Cache poisoning<br>- MITM<br>- DNS Spoofing | -Docker Swarm<br> - Implementation du DNSSEC |
 |           | **Disponibilité**    | - Pas de limite de requêtest | - DDoS/DoS<br>- Flood récursif<br>- Crash | - Limitation du débit via iptable |
 | **Web**   | **Confidentialité** | - Erreurs système exposées<br>- Variables DB exposées<br>- HTTP non chiffré | - Fuite infos sensibles<br>- Interception données<br>- Accès DB non autorisé | - Isolation Docker<br>- Variables d'environnement<br>- Permissions minimales DB<br>- HTTPS forcé |
 |           | **Intégrité**       | - XSS Stocké (printf non échappé)<br>- Pas de validation données | - Injection code<br>- Actions non autorisées<br>- Corruption fichiers | - Pas de formulaires modifiables<br>- DB en lecture seule<br>- Conteneurisation |
