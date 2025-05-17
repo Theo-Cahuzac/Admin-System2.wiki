@@ -134,7 +134,7 @@ Pour garantir un redémarrage en moins de deux heures, on a automatiser le dépl
 
 #### **RPO** : (24h) 
 
-Pour garantir un RPO de 24 heures, nous effectuerons des sauvegardes cryptées de la base de données, stockées de manière redondante. Les sauvegardes de la base de données mariadb sont déjà stockées pendant 30 jours. Nous mettrons en place un service de monitoring pour savoir si nous avons été attaqués. En cas d'attaque, nous analyserons les logs afin d'identifier la source et la méthode de celle-ci. Une fois l'attaque analysée,  appliquer des correctifs ou durcir la configuration pour nous défendre contre celle-ci, puis nous redémarrerons les services conformément au plan RTO.
+Pour garantir un RPO de 24 heures, nous effectuerons des sauvegardes cryptées de la base de données. Les sauvegardes de la base de données mariadb sont déjà stockées pendant 30 jours de facon cryptée. Nous mettrons en place un service de monitoring pour savoir si nous avons été attaqués. En cas d'attaque, nous analyserons les logs afin d'identifier la source et la méthode de celle-ci. Une fois l'attaque analysée,  appliquer des correctifs ou durcir la configuration pour nous défendre contre celle-ci, puis nous redémarrerons les services conformément au plan RTO.
 
 ---
 
