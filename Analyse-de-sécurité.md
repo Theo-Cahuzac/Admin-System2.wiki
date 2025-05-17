@@ -132,7 +132,7 @@ https://github.com/Theo-Cahuzac/Admin-System2/wiki/TP07-:-S%C3%A9curisation-du-s
 
 ### **Risques Résiduels** : 
 
-Même avec toutes les mesures en place, il subsiste un risque résiduel de vulnérabilités de type « zero-day » affectant Nginx, mariadb et le reste de nos services : jusqu'à ce qu'un correctif officiel soit publié, un attaquant pourrait exploiter une faille précédemment inconnue pour contourner nos protections et compromettre la disponibilité ou l'intégrité de nos services web et de messagerie. Nous devons donc garder un œil constant sur les bulletins de sécurité.
+Même avec toutes les mesures en place, il subsiste un risque résiduel de vulnérabilités de type « zero-day » affectant Nginx, mariadb et le reste de nos services : jusqu'à ce qu'un correctif officiel soit publié, un attaquant pourrait exploiter une faille précédemment inconnue pour contourner nos protections et compromettre la disponibilité ou l'intégrité de nos services web et de messagerie. Nous devons donc garder un œil constant sur les bulletins de sécurité et a preparer des plans RTO et RPO.
 
 ### **Plan de Reprise (RTO/RPO)** : 
  
