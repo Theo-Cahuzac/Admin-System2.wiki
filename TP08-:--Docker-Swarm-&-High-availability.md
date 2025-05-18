@@ -35,7 +35,6 @@ Documentez ce que vous avez mis en place pour obtenir votre Swarm.  En particuli
 
 Sur le premier vps : `docker swarm init` => ça nous retourne une commande avec un token que l'on doit entrer dans l'autre vps, mais avant il faut bien débloquer les ports du pare feux sinon la commnication ne pourra pas s'établir. 
 
-=> 
 _# Port 2377 pour rejoindre le Swarm_
 _sudo iptables -A INPUT -p tcp --dport 2377 -j ACCEPT_
 
@@ -45,6 +44,16 @@ _sudo iptables -A INPUT -p udp --dport 7946 -j ACCEPT_
 
 _# Port 4789 UDP pour le réseau overlay_
 _sudo iptables -A INPUT -p udp --dport 4789 -j ACCEPT_
+
+
+Ensuite sur le manager : docker service create --name web -p 8080:80 --replicas 2 theocahuzac/nginx:latest
+
+=> si on fait un dig
+![Capture d'écran 2025-05-18 151909](https://github.com/user-attachments/assets/249bbc33-3b07-4a71-9b8c-2fe479292e41)
+
+si on coupe un des noeuds l'autre prend le relais =>
+![Capture d'écran 2025-05-18 154537](https://github.com/user-attachments/assets/41cf1698-c48d-452a-ad4e-72fd7ab8b529)
+
 
 ## Réponses aux questions
 
@@ -60,7 +69,12 @@ _sudo iptables -A INPUT -p udp --dport 4789 -j ACCEPT_
 
 
 - Après avoir lancé pour la première fois votre service, sur quels nodes ce service est-il exécuté?  Comment avez-vous obtenu la réponse ?
+=> le service est sur les deux nodes : 
+![Capture d'écran 2025-05-18 155149](https://github.com/user-attachments/assets/38f9426f-eb5e-4def-8ddd-de95e1383c8e)
+
+
 - Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ? 
+
 - Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
 
 # 3. DNS Round robin
