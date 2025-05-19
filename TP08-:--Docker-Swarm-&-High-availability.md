@@ -80,7 +80,13 @@ si on coupe un des noeuds l'autre prend le relais =>
 
 si il n'y à que un noeud et que celui-ci est stoppé, le service s'arrête et il n'y en à aucun autre pour reprendre sa place donc plus de service
 # 3. DNS Round robin
+Aller dans le fichier de zone, ajouter deux record de type A pour le service web : 
 
+![Capture d'écran 2025-05-19 182451](https://github.com/user-attachments/assets/f605d5ef-33bd-47dd-a0a3-813d9cffcdcf)
+
+![Capture d'écran 2025-05-18 151909](https://github.com/user-attachments/assets/db46b193-9433-4414-bf0b-385bca008d0c)
+
+=> on fait un dig pour voir les addresses ip pour le service web et ca renvoie bien les deux
 Documentez la mise en oeuvre du Round Robin DNS, et montrez qu'il fonctionne en documentant les commandes ou manipulations de validation.   
 
 # 4. Pour aller plus loin
