@@ -4,7 +4,10 @@
 
 ## Découverte du service Web 
 
-- Expliquez sur votre Wiki pourquoi l'utilisation de la directive `build`ne convient pas dans le contexte Docker Swarm. 
+- Expliquez sur votre Wiki pourquoi l'utilisation de la directive `build` ne convient pas dans le contexte Docker Swarm. 
+
+Car comme le suggère la commande "build", elle construit l'image sur la machine hôte. alors que dans le cas d'un swarm il ne construit pas l'image mais ne fait que la déployer sur tout les noeuds
+
 - Documentez sur votre Wiki les flux de données présents, en vous basant sur un schéma commenté.  
 
 <img src="../img/woody_base.png" width="700" />
