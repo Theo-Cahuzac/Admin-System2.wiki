@@ -40,6 +40,11 @@ Avec la commande time wget -r
 
 - Documentez votre campagne de mesure
 
+Nous avons utilisé la commande time wget -r et la console web. Tout d'abord avec seulement 1 réplica, puis après avec 2 puis 3 réplicas et à part faire lagger plus les vps ça na pas aidé pour le chargement de la page.
+
+Je ne sais pas pourquoi mais pour l'instant la page charge encore plus lentement : 
+![Capture d'écran 2025-05-19 213810](https://github.com/user-attachments/assets/c0be6c49-74e8-4a7c-848a-30f52a900514)
+
 
 #### Questions 
 >1. Est-ce que l'augmentation du nombre de replicas résout les problèmes ? Répondez en comparant les premiers chiffres de performance observés avec des mesures effectuées après la modification.  Pour chacune des trois limitations, commentez les éventuelles améliorations en étant critiques (les limitations artificielles ne sont peut-être pas représentatives de la réalité). 
