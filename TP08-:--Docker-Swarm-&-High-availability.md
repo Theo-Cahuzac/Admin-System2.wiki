@@ -33,7 +33,7 @@ On va sur l'autre vps et on fait : `docker run -d --name testnginx -p 80:80 theo
 
 Documentez ce que vous avez mis en place pour obtenir votre Swarm.  En particulier, faites, pour chaque configuration testée, un schéma qui représente votre service avec les différents noeuds du swarm, leurs rôles respectifs et les containers qu'ils font tourner.  Notez, après chaque manipulation, vos observations et les conclusions que vous en tirez.  
 
-Sur le premier vps : `docker swarm init` => ça nous retourne une commande avec un token que l'on doit entrer dans l'autre vps, mais avant il faut bien débloquer les ports du pare feux sinon la commnication ne pourra pas s'établir. 
+Sur le premier vps : `docker swarm init` => ça nous retourne une commande avec un token que l'on doit entrer dans l'autre vps, mais avant il faut bien débloquer les ports du pare feux sinon la communication ne pourra pas s'établir. 
 
 _# Port 2377 pour rejoindre le Swarm_
 _sudo iptables -A INPUT -p tcp --dport 2377 -j ACCEPT_
@@ -50,9 +50,6 @@ Ensuite sur le manager : docker service create --name web -p 8080:80 --replicas 
 
 => si on fait un dig
 ![Capture d'écran 2025-05-18 151909](https://github.com/user-attachments/assets/249bbc33-3b07-4a71-9b8c-2fe479292e41)
-
-si on coupe un des noeuds l'autre prend le relais =>
-![Capture d'écran 2025-05-18 154537](https://github.com/user-attachments/assets/41cf1698-c48d-452a-ad4e-72fd7ab8b529)
 
 
 ## Réponses aux questions
@@ -74,9 +71,14 @@ si on coupe un des noeuds l'autre prend le relais =>
 
 
 - Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ? 
+=> OUI le 2377 ( et 7946 pour la communication inter-noeud)
 
 - Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
 
+si on coupe un des noeuds l'autre prend le relais =>
+![Capture d'écran 2025-05-18 154537](https://github.com/user-attachments/assets/41cf1698-c48d-452a-ad4e-72fd7ab8b529)
+
+si il n'y à que un noeud et que celui-ci est stoppé, le service s'arrête et il n'y en à aucun autre pour reprendre sa place donc plus de service
 # 3. DNS Round robin
 
 Documentez la mise en oeuvre du Round Robin DNS, et montrez qu'il fonctionne en documentant les commandes ou manipulations de validation.   
