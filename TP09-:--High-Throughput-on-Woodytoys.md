@@ -18,7 +18,26 @@ Car comme le suggère la commande "build", elle construit l'image sur la machine
 ## Déploiement sur Swarm
 
 - Documentez l'adaptation du service afin de le faire tourner sur Swarm. 
+
+nano docker-compose => modifier les "build: <nom>" en "image: <nom>".
+Ensuite, "docker stack deploy -c docker-compose.yml mystac" pour déployer et vérifier que tout fonctionne bien. 
+Ensuite, modifier le fichier build_push.sh pour mettre mon nom de compte github à la place de celui existant pour ensuite lancer le script et que build + push les images sur docker hub.
+Et on modifie le docker-compose pour avoir les nom en accord avec ceux des images sur docker hub.
+
+Et enfin on exécute la commande "docker stack deploy -c docker-compose.yml mystack"
+
+![Capture d'écran 2025-05-19 212106](https://github.com/user-attachments/assets/8c517c43-2bcd-4b81-b227-0de59128c223)
+
+![Capture d'écran 2025-05-19 212317](https://github.com/user-attachments/assets/5b17f5c6-0fa9-49f8-a818-5f3a972328ee)
+
+
 - Documentez vos observation et analyses des limitations, en détaillant les performances chiffrées observées. 
+SI on va sur la page avec F12 et l'onglet network on peut voir que le chargement de l'image prend 16 secondes et donc ralenti le site.
+
+![Capture d'écran 2025-05-19 192231](https://github.com/user-attachments/assets/f746920a-c069-4aab-8f35-626abca78237)
+
+Avec la commande time wget -r 
+
 - Documentez votre campagne de mesure
 
 
