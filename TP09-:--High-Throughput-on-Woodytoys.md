@@ -49,9 +49,9 @@ Nous avons utilisé la commande time wget -r et la console web. Tout d'abord ave
 
 GROS DISCLAMER : 
 Après avoir deployé avec "docker stack deploy -c docker-compose.yml mystack" et pendant longtemps. Le temps de chargement était bcp trop élevé (erreur 504 timeout) : 
-![Capture d'écran 2025-05-19 213810](https://github.com/user-attachments/assets/3affd210-0307-4c71-b6bf-0f69619bb73e)
 
-Après bcp de tentative infructueuse. C'est seulement après avoir mis à jours le kernel des deux vps (et relancé un stack) que ça à refonctionné.
+
+Après bcp de tentative infructueuse. C'est seulement après avoir ? que ça à refonctionné.
 
 
 #### Questions 
@@ -112,6 +112,9 @@ En plus d'améliorer la vitesse de téléchargement des fichiers, ça aide à r�
 
 Citer et expliquer sur votre Wiki une solution pour améliorer les performances au niveau d'une DB? (une brève description et la présentation de l'un ou l'autre avantage, inconvenient, particularité, ... sont suffisants)
 
+Ce que l'on à déjà mis en place, c'est à dire un service redis pour les données déjà envoyé. Avec un CDN idéalement.
+Ensuite comme sur l'image avoir plusieurs base de données avec une architexture "Master-Slave", dans ce cas la : un Master qui gère toutes les opérations d'écriture ainsi qu'un ou plusieurs Slaves qi sont des copies synchronisées avec le Master (les Slaves ne gère que les opérations de lecture). 
+Idéalement le Master (et éventuellement les Slaves) seront sur des machines avec un meilleurs capacité cpu et mémoire. Ainsi qu'une bande passante élevé.
 
 Par exemple celle ci:
 <img src="../img/woody_cqrs.png" width="700" />
