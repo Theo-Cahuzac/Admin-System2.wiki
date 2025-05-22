@@ -4,7 +4,11 @@
 
 Expliquez comment vous avez divisé votre infrastructure en différents micro-services, en illustrant par un schéma.  
 - Qu'avez-vous dû adapter dans vos containers pour implémenter ces changements ?
+
+On a du ajouté des containers : api_produits
+
 - Qu'avez-vous changé dans votre configuration nginx? 
+
 
 
 # 2. Communication Asynchrone
