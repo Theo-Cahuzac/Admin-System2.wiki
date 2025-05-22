@@ -61,12 +61,33 @@ Après bcp de tentative infructueuse. C'est seulement après avoir mis à jours 
 
 >2. Est-ce qu'il y des choses que vous pouvez mettre en place au niveau de Docker Swarm (outre les réplicas) pour améliorer les performances ? (Hints: `healthchecks`(pour l'api) et `placement constraint` (pour la database))
 
+Les healthchecks sont intéressant car ils permettent de vérifier si un conteneur est "sain" ou pas. Ca évite d'avoir des services indisponible sans que docker ne réagisse. (car quand un conteneur est "unhealthy" il est redémarré)
+
+Pour la contrainte sur la database, ca va permettre de controller sur quel noeud la db sera déployer et donc allouer un noeud quasi entièrement (ou enrièrement) à la db pour de meilleurs performance
+
+La mise en cache des infos est aussi une bonne stratégie et on la vois juste après.
 
 # 2. Mise en place d'une cache
 
 - Documentez la mise en place du service Redis
+Tout d'abord nous ajoutons redis dans le docker-compose.yml :
+![Capture d'écran 2025-05-22 195019](https://github.com/user-attachments/assets/e3360ab4-873a-4398-8f0e-088f43bffab3)
+
+Nous avons ensuite adapter une fonction du fichier main.py pour si il y à un élément en cache avec le nom "%heavy_{name}%" alors ca va le chercher en cache: 
+![Capture d'écran 2025-05-22 194940](https://github.com/user-attachments/assets/97a6c96f-8998-4372-becb-8532f4a4818a)
+
+
 - Documentez les mesures de performances obtenues après cette modification. 
+Avant, le test prenait 5 secondes : 
+![Capture d'écran 2025-05-22 194907](https://github.com/user-attachments/assets/504534a9-acb6-400e-b029-87841e2ce316)
+
+Après il est quasi instantané : 
+![Capture d'écran 2025-05-22 195333](https://github.com/user-attachments/assets/5748cc6e-32f5-401e-8246-4eb224b9d2c9)
+
+
 - Analysez ces mesures : Est-ce que cette cache améliore les performances ? de combien ?
+
+OUI de quelques secondes. Car le l'api n'a plus besoin d'intérroger la base de donnée qui est lente. 
 
 # 3. CDN
 
