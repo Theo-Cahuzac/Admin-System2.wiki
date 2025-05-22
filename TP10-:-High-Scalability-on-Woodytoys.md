@@ -7,6 +7,7 @@ Expliquez comment vous avez divisé votre infrastructure en différents micro-se
 
 On a du ajouté des containers : api_produits
 
+```
 project-root/
 ├── docker-compose.yml
 ├── reverse/
@@ -16,7 +17,7 @@ project-root/
 │   ├── api_produits/     # Product-related routes
 │   └── database/
 ├── front/
-
+```
 
 - Qu'avez-vous changé dans votre configuration nginx? 
 
