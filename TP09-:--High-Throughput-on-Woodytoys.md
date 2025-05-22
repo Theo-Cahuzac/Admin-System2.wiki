@@ -42,12 +42,16 @@ Avec la commande time wget -r
 
 Nous avons utilisé la commande time wget -r et la console web. Tout d'abord avec seulement 1 réplica, puis après avec 2 puis 3 réplicas et à part faire lagger plus les vps ça na pas aidé pour le chargement de la page.
 
-Je ne sais pas pourquoi mais pour l'instant la page charge encore plus lentement : 
-![Capture d'écran 2025-05-19 213810](https://github.com/user-attachments/assets/c0be6c49-74e8-4a7c-848a-30f52a900514)
+
+"insérer une image du chargement"
+
 
 
 #### Questions 
 >1. Est-ce que l'augmentation du nombre de replicas résout les problèmes ? Répondez en comparant les premiers chiffres de performance observés avec des mesures effectuées après la modification.  Pour chacune des trois limitations, commentez les éventuelles améliorations en étant critiques (les limitations artificielles ne sont peut-être pas représentatives de la réalité). 
+
+=> non, l'augmentation du nombre de réplica n'augmente pas la lenteur du site. Ca peux aider si plusieurs utilisateurs veulent y accèder en même temps mais ca reste très limité étant donné que chaque reverse proxy et autres ont leurs limite et avec 3 réplicas, la limite sera 3 utilisateurs simultané
+
 >2. Est-ce qu'il y des choses que vous pouvez mettre en place au niveau de Docker Swarm (outre les réplicas) pour améliorer les performances ? (Hints: `healthchecks`(pour l'api) et `placement constraint` (pour la database))
 
 
