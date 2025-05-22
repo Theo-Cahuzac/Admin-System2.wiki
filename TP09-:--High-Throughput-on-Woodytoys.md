@@ -10,6 +10,13 @@ Car comme le suggère la commande "build", elle construit l'image sur la machine
 
 - Documentez sur votre Wiki les flux de données présents, en vous basant sur un schéma commenté.  
 
+Le client web (depuis internet) envoie des requêtes HTTP via le navigateur c'est pas lui directement avec ses petites mains. Si la requête concerne un élément statique, la requête sera redirigé par nginx. Ce qui réduit la charge sur le backend
+
+A l'inverse si c'est une requête pour autre chose, ca va aller vers le backend (flask) qui va aller chercher en DB ce qu'il faut.
+Puis avec ces données récupéré de la db, les données font le chemin inverse vers le client web.
+
+
+
 <img src="../img/woody_base.png" width="700" />
 <figcaption><small>Stack Woodytoys</small></figcaption>
 
