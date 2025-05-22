@@ -42,9 +42,16 @@ Avec la commande time wget -r
 
 Nous avons utilisé la commande time wget -r et la console web. Tout d'abord avec seulement 1 réplica, puis après avec 2 puis 3 réplicas et à part faire lagger plus les vps ça na pas aidé pour le chargement de la page.
 
+![Capture d'écran 2025-05-22 183226](https://github.com/user-attachments/assets/69ec012d-581e-4ab9-9988-e30a4e6aa3ad)
 
-"insérer une image du chargement"
 
+
+
+GROS DISCLAMER : 
+Après avoir deployé avec "docker stack deploy -c docker-compose.yml mystack" et pendant longtemps. Le temps de chargement était bcp trop élevé (erreur 504 timeout) : 
+![Capture d'écran 2025-05-19 213810](https://github.com/user-attachments/assets/3affd210-0307-4c71-b6bf-0f69619bb73e)
+
+Après bcp de tentative infructueuse. C'est seulement après avoir mis à jours le kernel des deux vps (et relancé un stack) que ça à refonctionné.
 
 
 #### Questions 
