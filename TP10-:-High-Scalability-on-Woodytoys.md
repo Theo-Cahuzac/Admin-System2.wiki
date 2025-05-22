@@ -7,6 +7,17 @@ Expliquez comment vous avez divisé votre infrastructure en différents micro-se
 
 On a du ajouté des containers : api_produits
 
+project-root/
+├── docker-compose.yml
+├── reverse/
+│   └── default.conf      # Your NGINX config file
+├── services/
+│   ├── api/              # General API
+│   ├── api_produits/     # Product-related routes
+│   └── database/
+├── front/
+
+
 - Qu'avez-vous changé dans votre configuration nginx? 
 
 
