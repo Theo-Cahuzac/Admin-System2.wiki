@@ -92,8 +92,22 @@ OUI de quelques secondes. Car le l'api n'a plus besoin d'intérroger la base de 
 # 3. CDN
 
 - Documentez la mise en oeuvre du CDN dans le service Web
+Aller sur le site : https://gcore.com/docs/cdn/cdn-resource-options/general/create-and-set-a-custom-domain-for-the-content-delivery-via-cdn
+suivre les étapes jusqu'à ce que le site donne un code que l'on doit mettre dans notre dossier de zone pour le dns.
+ça va rediriger les requêtes de "cdn.l2-9.ephec-ti.be" (pour nous) vers le serveur cdn.
+Après ça il faut modifier le html dans le front pour que l'image ne se charge plus depuis notre serveur mais bien depuis le cdn.
+Enfin, il faut tout rebuild et remonter et c'est bon.
+
 - Documentez les mesures de performances obtenues après cette modification. 
+C'était un peu fourbe de mettre une balise en commentaire alors que c'est la balise juste au dessus qu'il fallait modifier. 
+On passe  de 16 secondes à + ou - 1.20 secondes : 
+![Capture d'écran 2025-05-22 211504](https://github.com/user-attachments/assets/afd77303-ceef-4827-ac1b-0e4691955326)
+
 - Analysez les résultats obtenus.  
+Les résultats sont criant, le faite d'utiliser des CDN pour stocker les données statiques plutôt que de les garder en db est bien plus rapide. On passe d"une vitesse max de 300KB à une vitesse bien supérieur (dépend de la connection internet de chacun).
+
+En plus d'améliorer la vitesse de téléchargement des fichiers, ça aide à réduire la charge des vps (db et api) qui n'ont plus besoin de faire transiter ces données.
+
 # 4. Database
 
 Citer et expliquer sur votre Wiki une solution pour améliorer les performances au niveau d'une DB? (une brève description et la présentation de l'un ou l'autre avantage, inconvenient, particularité, ... sont suffisants)
