@@ -65,16 +65,16 @@ On a ajouté les routes corespondantes:
 Expliquez comment vous avez mis en place votre messagerie RabbitMQ.  Qui émets les messages?  Que contiennent-ils? Qui les reçoit?  N'hésitez pas à illustrer vos explications par un schéma. 
 
 ```
-┌───────────┐       ┌───────────────┐        ┌──────────┐
-│ api_commande│──▶  │ RabbitMQ      │──▶    │api_stock │
-└──────┬──────┘      │ exchange: 'orders'│   │          │
-       │             └───────┬──────────┘    └──────────┘
-       │                     │                    │
-       │                     │                    │
-       ▼                     ▼                    ▼
-┌──────────────┐       ┌─────────────┐      ┌───────────┐
-│ worker_factu │       │ api_email   │      │ autre svc │
-└──────────────┘       └─────────────┘      └───────────┘
+┌───────────────┐        ┌──────────┐        ┌──────────┐
+│ api           │──▶    │ RabbitMQ │──▶    │ worker   │
+└──────┬────────┘        │ exchange │        └──────────┘
+       │                 │  'orders'│
+┌──────▼────────┐        └───────┬──┘
+│ api_produits │                │       ┌───────────┐
+└──────────────┘                ▼       │ autre_svc │
+┌──────────────┐            ┌───────────┐└───────────┘
+│ api_etc      │            │ cache     │
+└──────────────┘            └───────────┘
 ```
 
 Documentez votre configuration RabbitMQ et indiquez ce que vous avez du changer au niveau du code ou de la configuration des éléments pré-existants de votre infrastructure. 
