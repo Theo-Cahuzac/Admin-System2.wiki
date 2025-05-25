@@ -102,4 +102,18 @@ limit_req_zone $http_apikey        zone=apikey_200rps:1m rate=200r/s;
 ```
 
  - Expliquez votre procédure de validation de votre API Gateway. 
+
+```
+thomasVPSTHOMAS:~$ for i in {1..10}; do curl -s -o /dev/null -w "%{http_code}\n" -L http://localhost/api/ping;  sleep 0.1;  done
+200
+428
+200
+428
+200
+428
+200
+428
+200
+428
+```
  
