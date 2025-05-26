@@ -56,9 +56,7 @@ Nous avons utilisé la commande time wget -r et la console web. Tout d'abord ave
 
 GROS DISCLAMER : 
 Après avoir deployé avec "docker stack deploy -c docker-compose.yml mystack" et pendant longtemps. Le temps de chargement était bcp trop élevé (erreur 504 timeout) : 
-
-
-Après bcp de tentative infructueuse. C'est seulement après avoir ? que ça à refonctionné.
+Après bcp de temps, il s'avère que la cause était mon vps. Quoi exactement avec mon vps ? Je ne sais pas mais je vais trouver.
 
 
 #### Questions 
