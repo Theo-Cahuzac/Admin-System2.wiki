@@ -81,10 +81,6 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
   - **Moyenne** : Menace possible mais nécessite des conditions spécifiques.  
 - **Risque** : Évaluation globale (Impact × Probabilité).  
 
-### **Remarques** :
-- Les risques **très élevés** (ex: injections SQL/XSS) nécessitent une priorisation immédiate.  
-- Les solutions proposées sont des bonnes pratiques standards, mais doivent être adaptées au contexte.  
-- La catégorisation par service simplifie l'analyse, mais certaines menaces peuvent se recouper (ex: DDoS affecte aussi le web). 
 
 
 ---
