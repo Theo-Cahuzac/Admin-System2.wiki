@@ -52,26 +52,39 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
 ---
 
 ## **4. Analyse des Risques**  
-Pour garantir la sécurité selon la triade CIA (Confidentialité, Intégrité, Disponibilité) pour chaque service, nous avons analysé les risques en fonction de leur impact et de leur probabilité.
 
-Dans cette analyse, nous avons réparti les risques en quatre catégories : une pour le service web, une autre pour le service DNS, une pour le mail et la dernière pour tout ce qui concerne le VPS. Il est donc possible qu’un risque appartienne à plusieurs catégories, mais nous avons estimé que cette organisation rendait l’analyse plus claire.
 
-En premier, nous avons les menaces liées au service web. En effet, la partie web est très vulnérable dès le moment où elle est mise en ligne : attaque XSS (cross-site scripting), injection SQL, exposition de données sensibles en clair (mdp et identifiant directement dans le code, mdp et id dans l’en-tête HTTP).
-Leur probabilité est élevée, l’impact est très élevé et le risque est aussi très élevé. Les contre-mesures sont relativement simples : la plus basique contre les injections SQL est d’implémenter des requêtes paramétrées. Pour le XSS, c’est aussi très simple : nettoyer systématiquement les entrées utilisateur.
-Et enfin, l’exposition des données en clair peut être empêchée en évitant de mettre en clair des données sensibles dans du code ou de committer avec git, par exemple des fichiers .env contenant des variables importantes. Quant au HTTP, la solution est simple : utiliser HTTPS.
+| **Service**  | **Menace**                          | **Impact**       | **Probabilité**   | **Risque**        | **Contre-Mesures**                          |
+|--------------|-------------------------------------|------------------|-------------------|-------------------|---------------------------------------------|
+| **Web**      | Injection SQL                       | Très élevé       | Élevée            | Très élevé        | Requêtes paramétrées                        |
+|              | XSS (Cross-Site Scripting)          | Très élevé       | Élevée            | Très élevé        | Nettoyage des entrées utilisateur           |
+|              | Exposition de données sensibles     | Très élevé       | Élevée            | Très élevé        | HTTPS, éviter données en clair (`.env`, git)|
+| **DNS**      | Cache Poisoning                     | Élevé            | Moyenne           | Élevé             | Activation de DNSSEC                        |
+|              | Interception DNS (MITM)             | Élevé            | Moyenne           | Élevé             | DNS over TLS (DoT)                          |
+| **Mail**     | Spoofing d'emails                   | Élevé            | Moyenne           | Élevé             | SPF/DKIM/DMARC                              |
+|              | Sniffing d'emails                   | Moyen            | Moyenne           | Moyen             | TLS/STARTTLS                                |
+|              | Spams                               | Élevé            | Très élevée       | Moyen             | Filtre anti-spam (SpamAssassin)             |
+| **VPS**      | Crash de service (SPOF)             | Très élevé       | Élevée            | Élevé             | Réplication (Docker Swarm)                  |
+|              | DDoS                                | Élevé            | Moyenne           | Élevé             | Limitation de débit (iptables)              |
+|              | Bruteforce SSH                      | Élevé            | Moyenne           | Élevé             | Fail2ban, changement de port SSH            |
 
-Pour la suite, nous avons tout ce qui concerne le DNS, donc le cache poisoning et l’interception DNS (MITM). Leurs risques sont élevés, la probabilité est moyenne et l’impact est élevé aussi, car le cache poisoning peut mener à du vol d’informations confidentielles d’un ou plusieurs utilisateurs.
-Pour se protéger du cache poisoning : activer DNSSEC. Quant à l’interception DNS, il faut activer DNS over TLS pour chiffrer tout ce qui est envoyé.
+---
 
-Ensuite, nous avons le service mail qui contient aussi son lot de menaces, à commencer par le sniffing d’emails qui consiste à intercepter, capturer et lire les paquets mail. Ensuite, il y a le spoofing d’emails où les données ont été modifiées par un attaquant lors de la transmission. Enfin, les courriers indésirables que tout le monde connaît.
-Le spoofing d’emails a un risque élevé pour une probabilité moyenne mais un impact élevé. Le sniffing a un risque moyen, un impact moyen et une probabilité moyenne. Les spams ont un risque moyen, un impact élevé et une probabilité très élevée.
-Pour se protéger de tout ça : mise en place de SPF/DKIM/DMARC pour le spoofing ; pour le sniffing : utiliser le chiffrement TLS/STARTTLS ; et enfin pour les spams : filtre anti-spam SpamAssassin.
+### **Légende** :
+- **Impact** :  
+  - **Très élevé** : Compromission majeure (données, réputation, financier).  
+  - **Élevé** : Perturbation significative.  
+  - **Moyen** : Impact limité ou contrôlable.  
+- **Probabilité** :  
+  - **Très élevée** : Menace courante et facile à exploiter.  
+  - **Élevée** : Menace probable avec des vecteurs connus.  
+  - **Moyenne** : Menace possible mais nécessite des conditions spécifiques.  
+- **Risque** : Évaluation globale (Impact × Probabilité).  
 
-Nous voilà dans la dernière catégorie, celle du VPS.
-Les trois menaces majeures sont : le crash de service (SPOF) avec un risque élevé, un impact très élevé et une probabilité élevée.
-Le DDoS du VPS, qui lui est moins probable (probabilité moyenne), a un impact élevé et un risque élevé.
-Le bruteforce SSH pour accéder au VPS : probabilité moyenne, risque élevé, impact élevé.
-La contre-mesure pour le crash de service est d’avoir une réplication avec Docker Swarm ; pour le DDoS, c’est la limitation du débit avec iptables. Et pour le bruteforce SSH : déjà fermer le port 22 et mettre l’accès SSH sur un autre port, mais c’est facilement trouvable avec Nmap. Donc activer Fail2ban.
+### **Remarques** :
+- Les risques **très élevés** (ex: injections SQL/XSS) nécessitent une priorisation immédiate.  
+- Les solutions proposées sont des bonnes pratiques standards, mais doivent être adaptées au contexte.  
+- La catégorisation par service simplifie l'analyse, mais certaines menaces peuvent se recouper (ex: DDoS affecte aussi le web). 
 
 
 ---
