@@ -90,8 +90,9 @@ Après avoir énuméré les risques, il est temps de trouver et d'appliquer des 
 Comme pour le point précédent, nous avons séparé chaque contre-mesure en quatre catégories, chaque catégorie étant la même que dans le point précédent.
 
 Pour le service web, l'utilisation de HTTPS avec Let's Encrypt au lieu d'HTTP. Nous avons aussi mis en place un utilisateur à moindres privilèges pour la lecture et la modification des données de la DB afin d'éviter les suppressions ou modifications sans autorisation.
+Echappement des entrées utilisateurs (il y en à pas) contre le XSS, requêtes paramètré contre les injections SQL. Headers CSP.
 
-Pour le service DNS, nous avons activé DNSSEC et limité le transfert de zone. Bien sûr, nous avons mis en place DNS over TLS/HTTPS pour crypter les paquets DNS. En plus de tout cela, un DNS secondaire est mis en place pour éviter un SPOF.
+Pour le service DNS, nous avons activé DNSSEC et limité le transfert de zone et les requêtes récursive. Bien sûr, nous avons mis en place DNS over TLS/HTTPS pour crypter les paquets DNS. En plus de tout cela, un DNS secondaire est mis en place pour éviter un SPOF.
 
 Pour le service mail, nous avons configuré SpamAssassin pour le spam, utilisé TLS pour crypter les paquets mail, configuré SPF/DKIM/DMARC, et enfin limité les tentatives de connexion avec Fail2ban.
 
