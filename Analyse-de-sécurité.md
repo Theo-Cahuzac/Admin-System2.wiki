@@ -60,7 +60,8 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
 |              | XSS (Cross-Site Scripting)          | Très élevé       | Élevée            | Très élevé        | Nettoyage des entrées utilisateur           |
 |              | Exposition de données sensibles     | Très élevé       | Élevée            | Très élevé        | HTTPS, éviter données en clair (`.env`, git)|
 | **DNS**      | Cache Poisoning                     | Élevé            | Moyenne           | Élevé             | Activation de DNSSEC                        |
-|              | Interception DNS (MITM)             | Élevé            | Moyenne           | Élevé             | DNS over TLS (DoT)                          |
+|              | Interception DNS (MITM)             | Élevé            | Moyenne           | Élevé             | DNS Spoofing
+|              | DNS tunneling                       | Élevé            | Moyenne           | Élevé             | DNS over TLS (DoT)    
 | **Mail**     | Spoofing d'emails                   | Élevé            | Moyenne           | Élevé             | SPF/DKIM/DMARC                              |
 |              | Sniffing d'emails                   | Moyen            | Moyenne           | Moyen             | TLS/STARTTLS                                |
 |              | Spams                               | Élevé            | Très élevée       | Moyen             | Filtre anti-spam (SpamAssassin)             |
