@@ -73,7 +73,6 @@ Dans cette analyse, nous avons réparti les risques en quatre catégories : une 
 |              | DDoS                                | Élevé            | Moyenne           | Élevé             | Limitation de débit (iptables)              |
 |              | Bruteforce SSH                      | Élevé            | Moyenne           | Élevé             | Fail2ban, changement de port SSH            |
 |              | Accès root                          | Très élevé       | Moyenne           | Élevé             |  Utilisateur a moindre permision   
-|
 
 ---
 
