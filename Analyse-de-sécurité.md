@@ -60,8 +60,9 @@ Dans cette analyse, nous avons réparti les risques en quatre catégories : une 
 | **Service**  | **Menace**                          | **Impact**       | **Probabilité**   | **Risque**        | **Contre-Mesures**                          |
 |--------------|-------------------------------------|------------------|-------------------|-------------------|---------------------------------------------|
 | **Web**      | Injection SQL                       | Très élevé       | Élevée            | Très élevé        | Requêtes paramétrées                        |
-|              | XSS (Cross-Site Scripting)          | Très élevé       | Élevée            | Très élevé        | Nettoyage des entrées utilisateur           |
+|              | XSS (Cross-Site Scripting)          | Très élevé       | faible            | Très élevé        | Nettoyage des entrées utilisateur           |
 |              | Exposition de données sensibles     | Très élevé       | Élevée            | Très élevé        | HTTPS, éviter données en clair (`.env`, git)|
+|              | Expiration certificats              | Élevé            |  Élevé            | Élevé             | Supervision manuelle 
 | **DNS**      | Cache Poisoning                     | Élevé            | Moyenne           | Élevé             | Activation de DNSSEC                        |
 |              | Interception DNS (MITM)             | Élevé            | Moyenne           | Élevé             | DNS Spoofing
 |              | DNS tunneling                       | Élevé            | Moyenne           | Élevé             | DNS over TLS (DoT)    
@@ -71,6 +72,8 @@ Dans cette analyse, nous avons réparti les risques en quatre catégories : une 
 | **VPS**      | Crash de service (SPOF)             | Très élevé       | Élevée            | Élevé             | Réplication (Docker Swarm)                  |
 |              | DDoS                                | Élevé            | Moyenne           | Élevé             | Limitation de débit (iptables)              |
 |              | Bruteforce SSH                      | Élevé            | Moyenne           | Élevé             | Fail2ban, changement de port SSH            |
+|              | Accès root                          | Très élevé       | Moyenne           | Élevé             |  Utilisateur a moindre permision   
+|
 
 ---
 
