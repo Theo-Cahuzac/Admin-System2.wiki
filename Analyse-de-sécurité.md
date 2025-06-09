@@ -53,6 +53,9 @@ Dernier bien à protéger est la réputation. La réputation d'une entreprise pe
 
 ## **4. Analyse des Risques**  
 
+Pour garantir la sécurité selon la triade CIA (Confidentialité, Intégrité, Disponibilité) pour chaque service, nous avons analysé les risques en fonction de leur impact et de leur probabilité.
+
+Dans cette analyse, nous avons réparti les risques en quatre catégories : une pour le service web, une autre pour le service DNS, une pour le mail et la dernière pour tout ce qui concerne le VPS. Il est donc possible qu’un risque appartienne à plusieurs catégories, mais nous avons estimé que cette organisation rendait l’analyse plus claire.
 
 | **Service**  | **Menace**                          | **Impact**       | **Probabilité**   | **Risque**        | **Contre-Mesures**                          |
 |--------------|-------------------------------------|------------------|-------------------|-------------------|---------------------------------------------|
