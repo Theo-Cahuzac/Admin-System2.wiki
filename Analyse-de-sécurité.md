@@ -72,7 +72,7 @@ Dans cette analyse, nous avons réparti les risques en quatre catégories : une 
 | **VPS**      | Crash de service (SPOF)             | Très élevé       | Élevée            | Élevé             | Réplication (Docker Swarm)                  |
 |              | DDoS                                | Élevé            | Moyenne           | Élevé             | Limitation de débit (iptables)              |
 |              | Bruteforce SSH                      | Élevé            | Moyenne           | Élevé             | Fail2ban, changement de port SSH            |
-|              | Accès root                          | Très élevé       | Moyenne           | Élevé             |  Utilisateur a moindre permision   
+|              | Attaque utilisant l'accès root      | Très élevé       | Moyenne           | Élevé             |  Utilisateur a moindre permision   
 
 ---
 
